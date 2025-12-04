@@ -1,0 +1,186 @@
+/* Archivo: css/estilos.css */
+
+/* Estilos generales */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto; /* Centrar el contenido en la pantalla */
+}
+
+h1 {
+    color: #2c3e50;
+    text-align: center;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+}
+
+/* Estilos para enlaces (Botones) */
+a {
+    text-decoration: none;
+    color: #2980b9;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #1a5276;
+}
+
+/* Clases para botones bonitos */
+.btn {
+    background-color: #27ae60;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+.btn:hover { background-color: #1e8449; color: white; }
+
+.btn-danger { color: #c0392b; }
+.btn-editar { color: #f39c12; }
+
+/* ESTILOS DE TABLAS (Para index.php) */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #2c3e50;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+tr:hover {
+    background-color: #e8f6f3;
+}
+
+/* ESTILOS DE FORMULARIOS (Para crear y editar) */
+form {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+input[type="text"], 
+input[type="email"], 
+input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Para que el padding no deforme el ancho */
+}
+
+input[type="submit"] {
+    width: 100%;
+    background-color: #2980b9;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+input[type="submit"]:hover {
+    background-color: #1f618d;
+}
+
+/* --- ESTILOS DEL DASHBOARD (PORTADA MEJORADA) --- */
+
+.dashboard-container {
+    max-width: 600px;       /* Que no se estire hasta el infinito */
+    margin: 50px auto;      /* Centrado horizontalmente y separado de arriba */
+    text-align: center;     /* Texto centrado */
+    padding: 20px;
+}
+
+.welcome-text {
+    font-size: 1.3em;
+    color: #555;
+    margin-bottom: 50px;    /* Separación entre el texto y los botones */
+}
+
+.menu-grid {
+    display: flex;          /* ¡MAGIA! Esto los pone en fila */
+    justify-content: center;/* Los centra en el medio */
+    flex-wrap: wrap;        /* Si no caben, bajan a la siguiente línea */
+    gap: 30px;              /* Espacio entre tarjetas */
+}
+
+.card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;    /* Bordes más redonditos */
+    width: 220px;           /* Ancho fijo para que sean iguales */
+    padding: 40px 20px;     /* Espacio interior generoso */
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* Sombrita suave */
+    text-decoration: none;
+    transition: all 0.3s ease; /* Animación suave al pasar el ratón */
+    display: flex;          /* Para centrar el icono y texto verticalmente */
+    flex-direction: column; 
+    align-items: center;
+}
+
+.card .icon {
+    font-size: 50px;        /* Iconos más grandes */
+    margin-bottom: 15px;
+    display: block;
+}
+
+.card h3 {
+    margin: 10px 0;
+    color: #333;
+    font-size: 1.2em;
+}
+
+.card p {
+    color: #888;
+    font-size: 0.9em;
+    margin: 0;
+}
+
+/* --- ESTADOS (Activo vs Desactivado) --- */
+
+/* Cuando pasas el ratón por el activo (Músicos) */
+.card-active:hover {
+    transform: translateY(-10px);   /* Sube un poquito */
+    box-shadow: 0 15px 30px rgba(39, 174, 96, 0.2); /* Sombra verde */
+    border-color: #27ae60;
+}
+.card-active .icon { margin-bottom: 10px; }
+
+/* El estilo de los desactivados (Gris) */
+.card-disabled {
+    background-color: #f9f9f9;
+    opacity: 0.6;
+    cursor: default; /* El cursor no cambia a manita */
+    filter: grayscale(100%); /* Los pone en blanco y negro */
+}
