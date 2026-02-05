@@ -1,13 +1,11 @@
-/* Archivo: css/estilos.css */
-
-/* Estilos generales */
+/* --- ESTILOS GENERALES --- */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f9f9f9;
+    background-color: #f4f7f6;
     color: #333;
     padding: 20px;
-    max-width: 1000px;
-    margin: 0 auto; /* Centrar el contenido en la pantalla */
+    max-width: 1000px; 
+    margin: 0 auto;    
 }
 
 h1 {
@@ -17,9 +15,9 @@ h1 {
     padding-bottom: 10px;
 }
 
-/* Estilos para enlaces (Botones) */
+/* --- ENLACES Y BOTONES --- */
 a {
-    text-decoration: none;
+    text-decoration: none; 
     color: #2980b9;
     font-weight: bold;
 }
@@ -28,26 +26,30 @@ a:hover {
     color: #1a5276;
 }
 
-/* Clases para botones bonitos */
 .btn {
     background-color: #27ae60;
-    color: white;
+    color: white !important;
     padding: 10px 15px;
     border-radius: 5px;
     display: inline-block;
     margin-bottom: 15px;
+    transition: background-color 0.3s;
+    border: none;
+    cursor: pointer;
 }
-.btn:hover { background-color: #1e8449; color: white; }
 
-.btn-danger { color: #c0392b; }
-.btn-editar { color: #f39c12; }
+.btn:hover { 
+    background-color: #1e8449; 
+    color: white !important; 
+}
 
-/* ESTILOS DE TABLAS (Para index.php) */
+/* --- ESTILOS DE TABLAS --- */
 table {
-    border-collapse: collapse;
+    border-collapse: collapse; 
     width: 100%;
     background-color: white;
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
 }
 
 th, td {
@@ -65,22 +67,46 @@ tr:nth-child(even) {
     background-color: #f2f2f2;
 }
 
-tr:hover {
-    background-color: #e8f6f3;
+/* --- ORDENACIÓN EN TABLAS --- */
+.ordenar-link {
+    color: #ccc; 
+    text-decoration: none;
+    font-size: 0.8em;
+    margin-left: 5px;
 }
 
-/* ESTILOS DE FORMULARIOS (Para crear y editar) */
+.ordenar-link:hover { 
+    color: white; 
+}
+
+.orden-activo { 
+    color: white !important; 
+    font-weight: bold; 
+}
+
+/* --- ESTILOS DE FORMULARIOS --- */
 form {
     background-color: white;
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    max-width: 500px;
+    max-width: 500px; 
     margin: 20px auto;
 }
 
+.buscador-form {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    max-width: 100%;
+}
+
 label {
-    display: block;
+    display: block; 
     margin-bottom: 5px;
     font-weight: bold;
     color: #555;
@@ -88,13 +114,19 @@ label {
 
 input[type="text"], 
 input[type="email"], 
-input[type="number"] {
+input[type="number"],
+input[type="password"],
+input[type="date"],
+input[type="time"],
+select,
+textarea {
     width: 100%;
     padding: 10px;
     margin-bottom: 15px;
     border: 1px solid #ccc;
     border-radius: 4px;
-    box-sizing: border-box; /* Para que el padding no deforme el ancho */
+    box-sizing: border-box; 
+    font-family: inherit;
 }
 
 input[type="submit"] {
@@ -108,79 +140,147 @@ input[type="submit"] {
     font-size: 16px;
 }
 
-input[type="submit"]:hover {
-    background-color: #1f618d;
+/* --- DISEÑO ESPECÍFICO DEL LOGIN --- */
+.cuerpo-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #e9ecef;
+    margin: 0;
 }
 
-/* --- ESTILOS DEL DASHBOARD (PORTADA MEJORADA) --- */
-
-.dashboard-container {
-    max-width: 600px;       /* Que no se estire hasta el infinito */
-    margin: 50px auto;      /* Centrado horizontalmente y separado de arriba */
-    text-align: center;     /* Texto centrado */
-    padding: 20px;
+.login-container {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
 }
 
-.welcome-text {
+.login-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.error-msg {
+    color: white;
+    background-color: #dc3545;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+/* --- PANEL DE INICIO --- */
+.contenedor-inicio {
+    max-width: 800px;       
+    margin: 30px auto;      
+    text-align: center;
+}
+
+.barra-usuario {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+    border-radius: 8px;
+}
+
+.btn-salir {
+    background-color: #e74c3c;
+    color: white !important;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.saludo {
     font-size: 1.3em;
     color: #555;
-    margin-bottom: 50px;    /* Separación entre el texto y los botones */
+    margin-bottom: 40px;
 }
 
-.menu-grid {
-    display: flex;          /* ¡MAGIA! Esto los pone en fila */
-    justify-content: center;/* Los centra en el medio */
-    flex-wrap: wrap;        /* Si no caben, bajan a la siguiente línea */
-    gap: 30px;              /* Espacio entre tarjetas */
+.grid-botones {
+    display: flex;          
+    justify-content: center;
+    flex-wrap: wrap;        
+    gap: 30px;              
 }
 
-.card {
+.caja-opcion {
     background: white;
     border: 1px solid #e0e0e0;
-    border-radius: 12px;    /* Bordes más redonditos */
-    width: 220px;           /* Ancho fijo para que sean iguales */
-    padding: 40px 20px;     /* Espacio interior generoso */
+    border-radius: 12px;
+    width: 220px;           
+    padding: 30px 20px;
     text-align: center;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* Sombrita suave */
-    text-decoration: none;
-    transition: all 0.3s ease; /* Animación suave al pasar el ratón */
-    display: flex;          /* Para centrar el icono y texto verticalmente */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s ease; 
+    display: flex;          
     flex-direction: column; 
     align-items: center;
 }
 
-.card .icon {
-    font-size: 50px;        /* Iconos más grandes */
-    margin-bottom: 15px;
-    display: block;
-}
-
-.card h3 {
-    margin: 10px 0;
-    color: #333;
-    font-size: 1.2em;
-}
-
-.card p {
-    color: #888;
-    font-size: 0.9em;
-    margin: 0;
-}
-
-/* --- ESTADOS (Activo vs Desactivado) --- */
-
-/* Cuando pasas el ratón por el activo (Músicos) */
-.card-active:hover {
-    transform: translateY(-10px);   /* Sube un poquito */
-    box-shadow: 0 15px 30px rgba(39, 174, 96, 0.2); /* Sombra verde */
+/* --- EFECTOS HOVER DEL PANEL PRINCIPAL --- */
+.caja-opcion.activo:hover {
+    transform: translateY(-10px);   
+    box-shadow: 0 15px 30px rgba(39, 174, 96, 0.2);
     border-color: #27ae60;
 }
-.card-active .icon { margin-bottom: 10px; }
 
-/* El estilo de los desactivados (Gris) */
-.card-disabled {
+.caja-opcion.bloqueado {
     background-color: #f9f9f9;
     opacity: 0.6;
-    cursor: default; /* El cursor no cambia a manita */
-    filter: grayscale(100%); /* Los pone en blanco y negro */
+    cursor: default; 
+    filter: grayscale(100%); 
 }
+
+/* --- SECCIONES DE ACTUACIONES --- */
+h2 { 
+    border-bottom: 2px solid #ddd; 
+    padding-bottom: 10px; 
+    margin-top: 40px; 
+    color: #555; 
+}
+
+.tabla-historico th { 
+    background-color: #7f8c8d !important; 
+}
+
+.btn-video {
+    display: inline-block;
+    padding: 5px 10px;
+    background-color: #c4302b;
+    color: white !important;
+    border-radius: 5px;
+    font-size: 0.85em;
+    margin-right: 5px;
+}
+
+.btn-gris {
+    display: inline-block;
+    padding: 5px 10px;
+    background-color: #555;
+    color: white !important;
+    border-radius: 5px;
+    font-size: 0.85em;
+}
+
+/* --- MENSAJES FLASH --- */
+.alerta {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.alerta-exito { color: #155724; background-color: #d4edda; border: 1px solid #c3e6cb; }
+.alerta-error { color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; }
