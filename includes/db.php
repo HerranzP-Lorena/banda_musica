@@ -1,26 +1,44 @@
-
 <?php
-// INICIO DE SESIÓN: Esto activa la memoria de la web para mensajes y login
-// Debe ser la PRIMERA línea, antes de cualquier HTML o espacio en blanco
+// ====================================================================
+// 1. INICIALIZACIÓN DE LA SESIÓN (MEMORIA DEL SISTEMA)
+// ====================================================================
+// IMPORTANTE: session_start() debe ser siempre la primera instrucción de PHP.
+// No puede haber ni un solo espacio en blanco o etiqueta HTML antes de esta línea, 
+// o las variables de sesión (como el login del usuario) fallarán estrepitosamente.
 session_start();
 
-// Parámetros de conexión a la base de datos
+// ====================================================================
+// 2. CREDENCIALES DE CONEXIÓN A LA BASE DE DATOS
+// ====================================================================
+// Parámetros de acceso al servidor local (XAMPP/MAMP/WAMP)
 $servidor = "localhost";
-$usuario = "root";
+$usuario  = "root";
 $password = "";
 $database = "banda_musica";
 
-// Intentamos conectar a la base de datos usando la librería mysqli
-// El orden de los parámetros es importante: servidor, usuario, contraseña, nombre_bd
+// ====================================================================
+// 3. ESTABLECIMIENTO DE LA CONEXIÓN
+// ====================================================================
+// Usamos la librería mysqli (MySQL Improved) para abrir la pasarela con la base de datos.
+// El orden estricto de los parámetros es: servidor, usuario, contraseña, nombre_bd.
 $db = mysqli_connect($servidor, $usuario, $password, $database);
 
-// Establecemos la codificación de caracteres a UTF-8 para que se vean bien las tildes, la ñ, etc.
-mysqli_set_charset($db, "utf8");
-
-// Verificación de la conexión
+// ====================================================================
+// 4. VERIFICACIÓN Y MANEJO DE ERRORES (SEGURIDAD)
+// ====================================================================
+// Si la conexión falla (por ejemplo, si el servidor XAMPP está apagado),
+// detenemos todo el sistema inmediatamente con die() para evitar que se carguen 
+// páginas rotas o se exponga código interno al usuario.
 if (!$db) {
-        // Si la conexión falla, detenemos la ejecución del script y mostramos el error
-
-    die("Error crítico de conexión: " . mysqli_connect_error());
+    die("Error crítico de conexión a la base de datos: " . mysqli_connect_error());
 }
+
+// ====================================================================
+// 5. CODIFICACIÓN DE CARACTERES (COMPATIBILIDAD MODERNA)
+// ====================================================================
+// SEGURIDAD TFG: Usamos 'utf8mb4' en lugar de 'utf8' normal. 
+// Esto garantiza que la base de datos lea y escriba correctamente tildes, la 'ñ', 
+// e incluso emojis (🎵, 🗑️, ✅) sin romperse o corromper los datos guardados.
+mysqli_set_charset($db, "utf8mb4");
+
 ?>

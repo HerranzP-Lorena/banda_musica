@@ -1,50 +1,61 @@
 <?php
-
+// ====================================================================
+// 1. INCLUSIÓN DE ARCHIVOS Y VERIFICACIÓN DE SESIÓN
+// ====================================================================
+// Se incluye el archivo de conexión a la base de datos y se carga la sesión (si db.php tiene session_start())
 include 'includes/db.php';
 
-
-//  SEGURIDAD 
-// Existe la variable de sesión 'usuario_logueado'?
+// Verificamos si el usuario ha iniciado sesión. Si no hay sesión activa, lo expulsamos inmediatamente al login.
 if (!isset($_SESSION['usuario_logueado'])) {
-    // Si NO existe, significa que intentan entrar escribiendo la URL directamente sin permiso.
-    // Los mando de vuelta a la pantalla de login.
     header("Location: login.php");
-    // IMPORTANTE: Uso 'exit()' para detener el código aquí mismo. 
-    // Si no lo pongo, el resto del código de borrado se ejecutaría igual aunque los haya redirigido.
+    exit(); // Cortamos la ejecución del script aquí mismo por seguridad
+}
+
+// ====================================================================
+// 2. CONTROL DE ACCESO (CANDADO DE SEGURIDAD BASADO EN ROLES)
+// ====================================================================
+// Obtenemos el rol del usuario logueado. Si por algún motivo falla, le asignamos 'Músico' por defecto.
+$rol = isset($_SESSION['rol']) ? $_SESSION['rol'] : 'Músico';
+
+// Verificamos si tiene permisos para borrar. Solo Administradores y Directiva pueden hacerlo.
+// Si es un Músico sin privilegios, lo bloqueamos y lo redirigimos a la página principal.
+if ($rol != 'Administrador' && $rol != 'admin' && $rol != 'Directiva') {
+    header("Location: index.php");
     exit();
 }
 
-//PROCESO DE BORRADO
-// Verifico si en la URL ha llegado un parámetro 'id' (ej: borrar_actuacion.php?id=5)
+// ====================================================================
+// 3. LÓGICA DE BORRADO DE LA ACTUACIÓN
+// ====================================================================
+// Comprobamos si nos está llegando un parámetro 'id' a través de la URL (ej: borrar_actuacion.php?id=5)
 if (isset($_GET['id'])) {
     
-    // Capturo ese número y lo guardo en una variable $id para usarlo fácil
-    $id = $_GET['id'];
+    // SEGURIDAD TFG: Forzamos que el ID sea un número entero usando (int).
+    // Esto evita vulnerabilidades y ataques de Inyección SQL si alguien manipula la URL manualmente.
+    $id = (int)$_GET['id'];
     
-    // Preparo la sentencia SQL.
-    // Le digo: "Borra de la tabla 'actuaciones' la fila donde el id_actuacion sea igual al que he recibido".
+    // Preparamos la orden SQL para borrar el registro exacto en la tabla 'actuaciones'
     $query = "DELETE FROM actuaciones WHERE id_actuacion = $id";
     
-    // Ejecuto la orden en la base de datos ($db) y guardo el resultado (true o false)
+    // Ejecutamos la consulta en la base de datos
     $result = mysqli_query($db, $query);
     
-    // FEEDBACK (Mensajes para el usuario)
-    
+    // ====================================================================
+    // 4. GESTIÓN DE NOTIFICACIONES (MENSAJES FLASH) Y REDIRECCIÓN
+    // ====================================================================
+    // Comprobamos si la base de datos ejecutó el borrado con éxito
     if ($result) {
-        // Si la base de datos dice que OK (true):
-        // Guardo un mensaje de éxito en la sesión para mostrarlo en la siguiente pantalla.
+        // Guardamos un mensaje de éxito en la sesión para que se muestre como alerta en la pantalla de destino
         $_SESSION['mensaje'] = "Actuación eliminada de la agenda. 🗑️";
-        $_SESSION['tipo_mensaje'] = "exito"; // Esto servirá para ponerlo en verde (CSS)
+        $_SESSION['tipo_mensaje'] = "exito";
     } else {
-        // Si falló (false):
-        // Guardo el mensaje de error técnico para saber qué pasó.
+        // Si la base de datos falla, guardamos el error para saber qué ha pasado
         $_SESSION['mensaje'] = "Error al borrar: " . mysqli_error($db);
-        $_SESSION['tipo_mensaje'] = "error"; // Esto servirá para ponerlo en rojo
+        $_SESSION['tipo_mensaje'] = "error";
     }
     
-    // REDIRECCIÓN FINAL
-    // Pase lo que pase (haya borrado bien o mal), te devuelvo a la lista principal
-    // para que veas que la fila ha desaparecido (o leas el error).
+    // Sea cual sea el resultado, devolvemos al usuario a la página de la agenda de actuaciones
     header("Location: actuaciones.php");
+    exit(); // Es una buena práctica poner siempre exit() después de una redirección header()
 }
 ?>

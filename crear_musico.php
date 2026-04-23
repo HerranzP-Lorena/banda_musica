@@ -1,122 +1,144 @@
 <?php
+// --- INICIO DEL BLOQUE PHP: Lógica que procesa el servidor ---
 
+// 1. Cargamos la conexión a la base de datos (db.php ya tiene session_start).
+// Esto permite que el archivo sepa dónde guardar los datos y quién está navegando.
 include 'includes/db.php';
 
-
-// SEGURIDAD
-// Compruebo: ¿Existe la variable de sesión 'usuario_logueado'?
+// 2. SEGURIDAD DE SESIÓN: Comprobamos si el usuario ha pasado por el login.
+// Si no existe la variable 'usuario_logueado', lo expulsamos a login.php.
 if (!isset($_SESSION['usuario_logueado'])) {
-    // Si NO existe, los mando a la página de login.
     header("Location: login.php");
-    // so exit() para que el código se pare aquí y no ejecute nada más.
+    exit(); // Detenemos la lectura del código por seguridad.
+}
+
+// 3. RECUPERACIÓN DE DATOS: Obtenemos el rango del usuario (Admin, Directiva o Músico).
+$rol = isset($_SESSION['rol']) ? $_SESSION['rol'] : 'Músico';
+
+// 4. CONTROL DE ACCESO (EL CANDADO): Solo permitimos que entren Administradores o Directiva.
+// El símbolo != significa "Diferente a". Si no es uno de ellos, se va al index.php.
+if ($rol != 'Administrador' && $rol != 'admin' && $rol != 'Directiva') {
+    header("Location: index.php");
     exit();
 }
 
+// 5. PROCESAMIENTO DEL FORMULARIO: Este bloque se activa solo al enviar el formulario (POST).
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    
+    // SEGURIDAD TFG: Usamos mysqli_real_escape_string para "limpiar" los datos que escribe el usuario.
+    // Esto evita ataques de Inyección SQL, donde alguien intentaría meter código malicioso.
+    $nombre = mysqli_real_escape_string($db, $_POST['nombre']);
+    $apellidos = mysqli_real_escape_string($db, $_POST['apellidos']);
+    $instrumento = mysqli_real_escape_string($db, $_POST['instrumento']);
+    $familia = mysqli_real_escape_string($db, $_POST['familia']);
+    $telefono = mysqli_real_escape_string($db, $_POST['telefono']);
 
-//  PROCESAR EL FORMULARIO (Lógica de guardado)
-// Pregunto: ¿El usuario ha pulsado el botón que se llama "guardar_musico"?
-// Si entra a la página por primera vez, esto será falso y saltará al HTML directamente.
-if (isset($_POST['guardar_musico'])) {
+    // 6. OPERACIÓN EN BASE DE DATOS: Preparamos la orden para insertar al nuevo integrante.
+    $sql = "INSERT INTO musicos (nombre, apellidos, instrumento, familia, telefono) 
+            VALUES ('$nombre', '$apellidos', '$instrumento', '$familia', '$telefono')";
 
-    // PASO A: Recogida de datos
-    // Cojo lo que el usuario escribió en los inputs del formulario y lo meto en variables.
-    // Uso $_POST porque el formulario viaja de forma "oculta" y segura.
-    $nombre = $_POST['nombre'];
-    $apellidos = $_POST['apellidos'];
-    $instrumento = $_POST['instrumento'];
-    $familia = $_POST['familia']; // Este viene del desplegable (select)
-    $telefono = $_POST['telefono'];
-    $email = $_POST['email'];
-
-    // PASO B: Preparar la orden SQL
-    // Escribo la sentencia INSERT. Le digo: "Mete en la tabla 'musicos' estos valores..."
-    // NOTA CLAVE: En el campo 'fecha_alta', uso la función NOW() de MySQL.
-    // NOW() escribe automáticamente la fecha y hora exacta del momento en que se guarda.
-    $sql = "INSERT INTO musicos (nombre, apellidos, instrumento, familia, telefono, email, fecha_alta) 
-            VALUES ('$nombre', '$apellidos', '$instrumento', '$familia', '$telefono', '$email', NOW())";
-
-    // PASO C: Ejecutar la orden
-    // Mando la consulta ($sql) a la base de datos ($db) y guardo el resultado.
-    $resultado = mysqli_query($db, $sql);
-
-    // PASO D: Comprobar el resultado
-    if ($resultado) {
-        // SI SALIÓ BIEN (TRUE):
-        // 1. Guardo un mensaje de éxito en la sesión
-        $_SESSION['mensaje'] = "¡Músico creado correctamente! 🎺";
-        $_SESSION['tipo_mensaje'] = "exito"; // Etiqueta para ponerlo verde luego.
-
-        // 2. Redirijo al usuario a la lista general para que vea al nuevo músico.
+    // 7. EJECUCIÓN: Mandamos la orden a la base de datos y comprobamos si fue exitosa.
+    if (mysqli_query($db, $sql)) {
+        // Guardamos un mensaje de éxito en la sesión para mostrarlo después.
+        $_SESSION['mensaje'] = "Músico añadido correctamente a la plantilla. ✅";
+        $_SESSION['tipo_mensaje'] = "exito";
+        // Redirigimos a la pantalla principal de la plantilla de músicos.
         header("Location: musicos.php");
-        exit(); // Termino el script aquí.
+        exit();
     } else {
-        // SI SALIÓ MAL (FALSE):
-        // Guardo el mensaje de error con el detalle técnico (mysqli_error) para saber qué pasó.
-        // No redirijo a ningún lado, dejo que cargue el formulario de abajo para reintentar.
-        $_SESSION['mensaje'] = "Error al guardar: " . mysqli_error($db);
-        $_SESSION['tipo_mensaje'] = "error"; // Etiqueta para ponerlo rojo.
+        // Si hay un fallo técnico, capturamos el mensaje de error.
+        $error = "Error al guardar en el sistema: " . mysqli_error($db);
     }
 }
+// --- FIN DEL BLOQUE PHP ---
 ?>
 
 <!DOCTYPE html>
-<html lang="es">
-
-<head>
-    <meta charset="UTF-8">
-    <title>Añadir Músico</title>
-    <link rel="stylesheet" href="css/estilos.css">
+<html lang="es"> <head>
+    <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Añadir Músico - Banda de Música</title>
+    <link rel="stylesheet" href="css/estilos.css?v=<?php echo time(); ?>">
 </head>
-
 <body>
 
-    <h1 style="text-align:center;">Añadir Nuevo Músico</h1>
-
-    <?php if (isset($_SESSION['mensaje']) && $_SESSION['tipo_mensaje'] == 'error') { ?>
-        <div class="alerta alerta-error">
-            <?php 
-            echo $_SESSION['mensaje'];
-            // Borro el mensaje para que si recarga la página, desaparezca el error.
-            unset($_SESSION['mensaje']); 
-            ?>
+    <div class="portada-header">
+        <div class="user-info texto-elegante">
+            Hola, <span class="nombre-usuario"><?php echo htmlspecialchars(ucfirst($_SESSION['usuario_logueado'])); ?></span> 
+            <span class="rol-tag"><?php echo $rol; ?></span>
         </div>
-    <?php } ?>
+        <div class="navegacion-header">
+            <a href="index.php" class="texto-elegante enlace-nav">Inicio</a>
+            <span class="separador-nav">|</span>
+            <a href="musicos.php" class="texto-elegante enlace-nav">Plantilla</a>
+            <span class="separador-nav">|</span>
+            <a href="logout.php" class="texto-elegante enlace-nav color-burdeos" style="font-weight:600;">Cerrar Sesión</a>
+        </div>
+    </div>
 
-    <form action="crear_musico.php" method="POST">
+    <div class="mini-banner-interior" style="background-image: url('https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=1920&q=80');">
+        <h1>Añadir Nuevo Músico</h1>
+    </div>
 
-        <label>Nombre:</label>
-        <input type="text" name="nombre" required>
+    <div class="contenedor-interior">
+        
+        <div class="formulario-caja">
+            <h2 class="texto-elegante titulo-mes-calendario">Ficha de Ingreso</h2>
 
-        <label>Apellidos:</label>
-        <input type="text" name="apellidos" required>
+            <?php if(isset($error)) { ?>
+                <div class="alerta-error">
+                    <?php echo $error; ?>
+                </div>
+            <?php } ?>
 
-        <label>Instrumento:</label>
-        <input type="text" name="instrumento" required>
+            <form action="crear_musico.php" method="POST">
+                
+                <div class="grupo-form">
+                    <label>Nombre del integrante:</label>
+                    <input type="text" name="nombre" class="input-form" required>
+                </div>
 
-        <label>Familia:</label>
-        <select name="familia" required
-            style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px;">
-            <option value="">-- Selecciona una familia --</option>
-            <option value="Viento Madera">Viento Madera</option>
-            <option value="Viento Metal">Viento Metal</option>
-            <option value="Percusión">Percusión</option>
-            <option value="Cuerda">Cuerda</option>
-            <option value="Otro">Otro</option>
-        </select>
+                <div class="grupo-form">
+                    <label>Apellidos:</label>
+                    <input type="text" name="apellidos" class="input-form" required>
+                </div>
 
-        <label>Teléfono:</label>
-        <input type="text" name="telefono">
+                <div class="grupo-form">
+                    <label>Instrumento principal:</label>
+                    <input type="text" name="instrumento" class="input-form" placeholder="Ej: Clarinete, Trompeta..." required>
+                </div>
 
-        <label>Email:</label>
-        <input type="email" name="email">
+                <div class="grupo-form">
+                    <label>Familia instrumental:</label>
+                    <select name="familia" class="input-form" required>
+                        <option value="Viento Madera">Viento Madera</option>
+                        <option value="Viento Metal">Viento Metal</option>
+                        <option value="Percusión">Percusión</option>
+                        <option value="Cuerda">Cuerda</option>
+                    </select>
+                </div>
 
-        <input type="submit" name="guardar_musico" value="Guardar Músico">
+                <div class="grupo-form">
+                    <label>Teléfono de contacto:</label>
+                    <input type="text" name="telefono" class="input-form" placeholder="Número de móvil o fijo...">
+                </div>
 
-        <a href="musicos.php" style="margin-right: 20px;">Cancelar</a>
-        <a href="index.php">Volver al menú principal</a>
+                <div class="botones-area">
+                    <button type="submit" class="btn">
+                        Guardar Músico
+                    </button>
+                    
+                    <a href="musicos.php" class="btn-gris">
+                        Cancelar y volver
+                    </a>
+                </div>
+            </form>
+        </div>
 
-    </form>
+    </div>
+
+    <footer class="footer-intranet">
+        <p>&copy; <?php echo date('Y'); ?> Banda de Música. Plataforma de Gestión Interna.</p>
+        <p>Proyecto de Fin de Grado desarrollado por <span class="firma-creadora">Lorena Herranz Pascual</span></p>
+    </footer>
 
 </body>
-
 </html>

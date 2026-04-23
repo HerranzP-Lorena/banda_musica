@@ -1,286 +1,945 @@
-/* --- ESTILOS GENERALES --- */
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f4f7f6;
-    color: #333;
-    padding: 20px;
-    max-width: 1000px; 
-    margin: 0 auto;    
-}
+/* --- 1. FUENTES Y BASES --- */
+/* Importamos las fuentes desde Google Fonts: Poppins para datos legibles y Playfair para títulos elegantes */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
 
-h1 {
-    color: #2c3e50;
-    text-align: center;
-    border-bottom: 2px solid #ddd;
-    padding-bottom: 10px;
-}
-
-/* --- ENLACES Y BOTONES --- */
-a {
-    text-decoration: none; 
-    color: #2980b9;
-    font-weight: bold;
-}
-
-a:hover {
-    color: #1a5276;
-}
-
-.btn {
-    background-color: #27ae60;
-    color: white !important;
-    padding: 10px 15px;
-    border-radius: 5px;
-    display: inline-block;
-    margin-bottom: 15px;
-    transition: background-color 0.3s;
-    border: none;
-    cursor: pointer;
-}
-
-.btn:hover { 
-    background-color: #1e8449; 
-    color: white !important; 
-}
-
-/* --- ESTILOS DE TABLAS --- */
-table {
-    border-collapse: collapse; 
-    width: 100%;
-    background-color: white;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    margin-bottom: 20px;
-}
-
-th, td {
-    border: 1px solid #ddd;
-    padding: 12px;
-    text-align: left;
-}
-
-th {
-    background-color: #2c3e50;
-    color: white;
-}
-
-tr:nth-child(even) {
-    background-color: #f2f2f2;
-}
-
-/* --- ORDENACIÓN EN TABLAS --- */
-.ordenar-link {
-    color: #ccc; 
-    text-decoration: none;
-    font-size: 0.8em;
-    margin-left: 5px;
-}
-
-.ordenar-link:hover { 
-    color: white; 
-}
-
-.orden-activo { 
-    color: white !important; 
-    font-weight: bold; 
-}
-
-/* --- ESTILOS DE FORMULARIOS --- */
-form {
-    background-color: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    max-width: 500px; 
-    margin: 20px auto;
-}
-
-.buscador-form {
-    margin-bottom: 20px;
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    background: transparent;
-    box-shadow: none;
-    padding: 0;
-    max-width: 100%;
-}
-
-label {
-    display: block; 
-    margin-bottom: 5px;
-    font-weight: bold;
-    color: #555;
-}
-
-input[type="text"], 
-input[type="email"], 
-input[type="number"],
-input[type="password"],
-input[type="date"],
-input[type="time"],
-select,
-textarea {
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 15px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    box-sizing: border-box; 
-    font-family: inherit;
-}
-
-input[type="submit"] {
-    width: 100%;
-    background-color: #2980b9;
-    color: white;
-    padding: 12px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-/* --- DISEÑO ESPECÍFICO DEL LOGIN --- */
-.cuerpo-login {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    background-color: #e9ecef;
+* {
     margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Asegura que el tamaño de los elementos sea predecible al sumar bordes y rellenos */
 }
 
-.login-container {
-    background: white;
-    padding: 40px;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    width: 100%;
-    max-width: 400px;
-    text-align: center;
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #faf9f6;
+    color: #333333;
+    line-height: 1.6;
+    overflow-x: hidden; /* Evita el desplazamiento horizontal no deseado en la página general */
 }
 
-.login-icon {
-    font-size: 60px;
-    margin-bottom: 20px;
-    display: block;
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease; /* Suaviza los cambios de color o tamaño al pasar el ratón */
 }
 
-.error-msg {
-    color: white;
-    background-color: #dc3545;
-    padding: 10px;
-    border-radius: 5px;
-    margin-bottom: 15px;
+h1,
+h2,
+h3,
+.texto-elegante {
+    font-family: 'Playfair Display', serif;
+    color: #1a1c1e;
+    font-weight: 600;
 }
 
-/* --- PANEL DE INICIO --- */
-.contenedor-inicio {
-    max-width: 800px;       
-    margin: 30px auto;      
-    text-align: center;
-}
-
-.barra-usuario {
+/* --- 2. CABECERA --- */
+/* La cabecera se mantiene fija arriba (sticky) y usa Flexbox para separar el saludo de los enlaces */
+.portada-header {
+    background-color: #ffffff;
+    padding: 15px 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 20px;
-    background-color: white;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    margin-bottom: 30px;
-    border-radius: 8px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-.btn-salir {
-    background-color: #e74c3c;
-    color: white !important;
-    padding: 8px 15px;
-    border-radius: 5px;
-    text-decoration: none;
-    font-size: 0.9em;
+.rol-tag {
+    background: #e0d9c8;
+    color: #5c5c5c;
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: 0.75em;
+    margin-left: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
 }
 
-.saludo {
-    font-size: 1.3em;
-    color: #555;
-    margin-bottom: 40px;
+.nombre-usuario {
+    font-style: italic;
+    font-weight: 600;
 }
 
-.grid-botones {
-    display: flex;          
-    justify-content: center;
-    flex-wrap: wrap;        
-    gap: 30px;              
-}
-
-.caja-opcion {
-    background: white;
-    border: 1px solid #e0e0e0;
-    border-radius: 12px;
-    width: 220px;           
-    padding: 30px 20px;
-    text-align: center;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-    transition: all 0.3s ease; 
-    display: flex;          
-    flex-direction: column; 
+.navegacion-header {
+    display: flex;
+    gap: 20px;
     align-items: center;
 }
 
-/* --- EFECTOS HOVER DEL PANEL PRINCIPAL --- */
-.caja-opcion.activo:hover {
-    transform: translateY(-10px);   
-    box-shadow: 0 15px 30px rgba(39, 174, 96, 0.2);
-    border-color: #27ae60;
+.enlace-nav {
+    font-size: 0.95em;
+    color: #333333;
 }
 
-.caja-opcion.bloqueado {
-    background-color: #f9f9f9;
-    opacity: 0.6;
-    cursor: default; 
-    filter: grayscale(100%); 
+.enlace-nav:hover {
+    color: #c5a059;
 }
 
-/* --- SECCIONES DE ACTUACIONES --- */
-h2 { 
-    border-bottom: 2px solid #ddd; 
-    padding-bottom: 10px; 
-    margin-top: 40px; 
-    color: #555; 
+.separador-nav {
+    color: #dcd7ca;
 }
 
-.tabla-historico th { 
-    background-color: #7f8c8d !important; 
+/* --- 3. DISEÑO INDEX (MOSAICO) --- */
+.bienvenida-hero {
+    text-align: center;
+    padding: 60px 20px 40px 20px;
 }
 
-.btn-video {
-    display: inline-block;
-    padding: 5px 10px;
-    background-color: #c4302b;
+/* El mosaico usa CSS Grid para crear columnas que se ajustan solas al ancho de la pantalla */
+.grid-fotos-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    width: 100%;
+}
+
+.tarjeta-foto {
+    position: relative;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.foto-fondo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.8s ease;
+    z-index: 1;
+}
+
+/* Capa de degradado para asegurar que el texto blanco se lea bien sobre cualquier foto */
+.filtro-oscuro {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7));
+    z-index: 2;
+}
+
+.contenido-foto {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.tarjeta-foto h3 {
+    color: white;
+    font-size: 2.5em;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.tarjeta-foto p {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+    color: #f4f1ea;
+    margin-top: 10px;
+}
+
+/* Efectos de movimiento al pasar el ratón por encima de las fotos del menú */
+.tarjeta-foto:hover .foto-fondo {
+    transform: scale(1.1);
+}
+
+.tarjeta-foto:hover .contenido-foto p {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- 4. PÁGINAS INTERIORES Y TABLAS --- */
+.contenedor-interior {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.mini-banner-interior {
+    width: 100%;
+    height: 320px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.mini-banner-interior::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.mini-banner-interior h1 {
+    position: relative;
+    z-index: 2;
+    color: white;
+    font-size: 3.5em;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Diseño de los botones principales (dorados) */
+.btn {
+    background-color: #c5a059;
     color: white !important;
-    border-radius: 5px;
-    font-size: 0.85em;
-    margin-right: 5px;
+    height: 45px;
+    padding: 0 25px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(197, 160, 89, 0.25);
+}
+
+.btn:hover {
+    background-color: #b08d48;
+    transform: translateY(-2px);
 }
 
 .btn-gris {
-    display: inline-block;
-    padding: 5px 10px;
-    background-color: #555;
-    color: white !important;
-    border-radius: 5px;
+    background-color: #f1ede4;
+    color: #5c5c5c !important;
+    height: 45px;
+    padding: 0 20px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #e0d9c8;
+}
+
+.btn-burdeos,
+.color-burdeos {
+    color: #a94442 !important;
+}
+
+.color-gris-icon {
+    fill: #8c9091 !important;
+}
+
+.tabla-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #fcfbf8;
+    padding: 20px;
+    text-align: left;
+    border-bottom: 2px solid #f4f1ea;
     font-size: 0.85em;
+    text-transform: uppercase;
+    color: #7a7a7a;
 }
 
-/* --- MENSAJES FLASH --- */
-.alerta {
-    padding: 15px;
-    margin-bottom: 20px;
-    border-radius: 4px;
+th a {
+    color: #7a7a7a !important;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+td {
+    padding: 18px 20px;
+    border-bottom: 1px solid #f4f1ea;
+    color: #444;
+}
+
+tr:hover {
+    background-color: #fdfcf9;
+    box-shadow: inset 4px 0 0 0 #c5a059;
+}
+
+
+/* --- 5. CALENDARIO Y AGENDA --- */
+.calendario-wrapper {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+    padding: 30px;
+    margin-bottom: 50px;
+}
+
+.calendario-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+/* Rejilla de 7 columnas para los días de la semana */
+.calendario-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.dia-semana {
+    font-weight: 600;
+    color: #7a7a7a;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f4f1ea;
+    text-transform: uppercase;
+    font-size: 0.8em;
     text-align: center;
-    font-weight: bold;
 }
 
-.alerta-exito { color: #155724; background-color: #d4edda; border: 1px solid #c3e6cb; }
-.alerta-error { color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; }
+.dia-numero {
+    padding: 10px;
+    border-radius: 8px;
+    background: #fafafa;
+    min-height: 85px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid #f0ede6;
+}
+
+.dia-con-evento {
+    border: 2px solid #c5a059;
+    background: #fdfcf9;
+    color: #c5a059;
+    font-weight: 600;
+}
+
+.texto-evento-calendario {
+    font-size: 0.65em;
+    margin-top: 5px;
+    text-align: center;
+    color: #b08d48;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.btn-mes-flecha {
+    color: #a94442 !important;
+    font-weight: bold;
+    font-size: 1.2em;
+    padding: 5px 15px;
+    background: #f1ede4;
+    border: 1px solid #e0d9c8;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-video-historial {
+    background-color: #a94442 !important;
+    color: white !important;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 6px;
+    font-size: 0.8em;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fila-acciones-premium {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 35px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.fila-acciones-premium input[type="text"] {
+    flex-grow: 1;
+    height: 45px;
+    padding: 0 20px;
+    border: 1px solid #dcd7ca;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    background-color: white;
+}
+
+/* Diseño responsivo para pantallas medianas: apilamos elementos de acción */
+@media (max-width: 768px) {
+    .grid-fotos-menu {
+        grid-template-columns: 1fr;
+    }
+
+    .fila-acciones-premium {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+.formulario-busqueda {
+    display: flex;
+    flex-grow: 1;
+    gap: 10px;
+}
+
+.btn-buscar {
+    background-color: #8c9091;
+}
+
+.btn-buscar:hover {
+    background-color: #7a7e7f;
+}
+
+.btn-limpiar {
+    height: 45px;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* --- 6. CLASES PARA LIMPIAR TABLAS Y BOTONES --- */
+.celda-principal {
+    font-weight: 600;
+    color: #1a1c1e;
+}
+
+.celda-secundaria {
+    color: #7a7a7a;
+    font-size: 0.9em;
+}
+
+.celda-acciones {
+    white-space: nowrap;
+}
+
+.btn-icono {
+    display: inline-block;
+    margin-right: 15px;
+    vertical-align: middle;
+    transition: transform 0.2s ease;
+}
+
+.btn-icono:last-child {
+    margin-right: 0;
+}
+
+.btn-icono:hover {
+    transform: scale(1.15);
+}
+
+.icono-svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.contenedor-volver {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.btn-volver {
+    border-radius: 50px;
+    padding: 10px 25px;
+    background: transparent;
+    border: 1px solid #e0d9c8;
+    color: #5c5c5c !important;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.btn-volver:hover {
+    background-color: #f4f1ea;
+}
+
+.btn-accion-tabla {
+    background-color: #f1ede4;
+    color: #b08d48 !important;
+    border: 1px solid #e0d9c8;
+    font-weight: 600;
+    height: 35px;
+    padding: 0 15px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85em;
+    box-shadow: none;
+    text-decoration: none;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-accion-tabla:hover {
+    background-color: #e0d9c8;
+    transform: translateY(-2px);
+}
+/* --- RESET TOTAL DE SIMETRÍA PARA BOTONES DE TABLA --- */
+
+/* Aplicamos las reglas a ambos a la vez para garantizar igualdad absoluta */
+.btn-video-historial, 
+.btn-accion-tabla {
+    /* 1. Forzamos comportamiento de caja flexible y centrada */
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    vertical-align: middle !important; /* Evita que uno flote más arriba que otro */
+
+    /* 2. Dimensiones bloqueadas al píxel */
+    height: 34px !important;       /* Altura fija */
+    padding: 0 12px !important;     /* Relleno lateral exacto */
+    margin: 0 !important;           /* Eliminamos cualquier margen rebelde */
+    
+    /* 3. Tipografía y alineación de texto */
+    font-size: 13px !important;
+    line-height: 1 !important;      /* Crucial: el texto no empuja el botón */
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important; /* El texto nunca saltará de línea */
+    
+    /* 4. Estructura de la caja */
+    box-sizing: border-box !important; /* El borde NO suma tamaño extra */
+    border-radius: 6px !important;
+    gap: 8px !important;            /* Espacio exacto entre icono y texto */
+}
+
+/* 5. Control de los iconos para que no ensanchen el botón */
+.btn-video-historial svg, 
+.btn-accion-tabla svg {
+    width: 15px !important;
+    height: 15px !important;
+    display: block !important;
+    flex-shrink: 0 !important;
+}
+
+/* 6. Identidad de color para cada uno */
+.btn-video-historial {
+    background-color: #a94442 !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+.btn-accion-tabla {
+    background-color: #f1ede4 !important;
+    color: #b08d48 !important;
+    border: 1px solid #e0d9c8 !important;
+}
+
+/* --- 7. PIE DE PÁGINA (FOOTER) --- */
+.footer-intranet {
+    text-align: center;
+    padding: 40px 20px 30px;
+    margin-top: 100px;
+    border-top: 1px solid #e0d9c8;
+    color: #7a7a7a;
+    font-size: 0.85em;
+    background-color: transparent;
+}
+
+.footer-intranet p {
+    margin-bottom: 5px;
+}
+
+.firma-creadora {
+    color: #1a1c1e;
+    font-weight: 500;
+    font-style: italic;
+}
+
+/* --- 8. FORMULARIOS CRUD (CREAR/EDITAR) --- */
+.formulario-caja {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+    border: 1px solid #f4f1ea;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.grupo-form {
+    margin-bottom: 20px;
+}
+
+.grupo-form label {
+    display: block;
+    font-weight: 600;
+    color: #5c5c5c;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+    text-transform: uppercase;
+}
+
+.input-form {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #dcd7ca;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1em;
+    transition: border-color 0.3s ease;
+}
+
+.input-form:focus {
+    outline: none;
+    border-color: #c5a059;
+}
+
+/* --- PANTALLA DE ACCESO (LOGIN) --- */
+.body-login {
+    background-color: #f4f1ea; 
+    background-image: url('https://images.unsplash.com/photo-1663663582421-36a24cbd720a?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.body-login::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(26, 28, 30, 0.6);
+    z-index: -1;
+}
+
+.login-card {
+    background: white;
+    padding: 50px 40px;
+    border-radius: 16px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    border: 1px solid #e0d9c8;
+}
+
+/* --- NUEVAS CLASES PARA LIMPIAR ACTUACIONES.PHP --- */
+.dia-vacio {
+    background: transparent !important;
+    border: none !important;
+}
+
+.titulo-mes-calendario {
+    text-align: center;
+    width: 100%;
+    display: block;
+    margin-bottom: 25px;
+    font-size: 2em;
+}
+
+.buscador-posicion {
+    position: relative;
+    flex-grow: 1;
+}
+
+.lupa-buscador {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    fill: #7a7a7a;
+    pointer-events: none;
+}
+
+.input-con-lupa {
+    padding-left: 40px !important;
+    width: 100%;
+    max-width: none !important;
+    margin-bottom: 0 !important;
+}
+
+.btn-alineado {
+    white-space: nowrap;
+    margin-bottom: 0 !important;
+}
+
+.titulo-tabla-oro {
+    color: #2c2f33;
+    border-bottom: 2px solid #c5a059;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+.titulo-tabla-gris {
+    color: #7a7a7a;
+    border-bottom: 2px solid #e0d9c8;
+    padding-bottom: 10px;
+    margin-top: 50px;
+    margin-bottom: 25px;
+}
+
+.columna-detalles {
+    max-width: 250px;
+    white-space: normal;
+    line-height: 1.4;
+}
+
+.texto-informativo-vacio {
+    color: #ccc;
+    font-style: italic;
+}
+
+.sin-datos-tabla {
+    text-align: center;
+    padding: 20px;
+}
+
+/* --- NUEVA ÁREA DE BOTONES SIMÉTRICOS --- */
+/* Esta clase organiza los botones de guardado/cancelado en una fila igualada */
+.botones-area {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    width: 100%;
+}
+
+.botones-area .btn, 
+.botones-area .btn-gris {
+    flex: 1;
+    font-size: 0.95em;
+    font-weight: 500;
+    height: 48px;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- MEJORAS PARA EL PANEL PRINCIPAL (INDEX) --- */
+.hero-titulo {
+    font-size: 3.5em; 
+    margin-bottom: 10px;
+}
+
+.hero-subtitulo {
+    font-size: 1.15em; 
+    color: #7a7a7a;
+}
+
+.icono-menu {
+    width: 45px; 
+    height: 45px; 
+    fill: white; 
+    margin-bottom: 15px;
+}
+
+.enlace-logout {
+    font-weight: 600;
+}
+
+/* --- MEJORAS PARA LA PANTALLA DE ACCESO (LOGIN) --- */
+.titulo-login {
+    margin-top: 0; 
+    font-size: 2.2em; 
+    color: #2c2f33;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.alerta-error-login {
+    background-color: #fee2e2; 
+    color: #991b1b; 
+    padding: 12px; 
+    border-radius: 8px; 
+    margin-bottom: 20px; 
+    font-size: 0.9em; 
+    border: 1px solid rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.formulario-login {
+    text-align: left;
+}
+
+.btn-acceso {
+    width: 100%; 
+    margin-top: 10px; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    gap: 8px;
+}
+
+.pie-login {
+    margin-top: 25px; 
+    color: #7a7a7a; 
+    font-size: 0.85em; 
+    text-align: center;
+}
+
+/* --- MEJORAS PARA LA TABLA DE MÚSICOS --- */
+.texto-instrumento {
+    font-weight: 600; 
+    color: #c5a059;
+}
+
+.enlace-email {
+    color: #c5a059; 
+    text-decoration: none; 
+    font-weight: 500;
+}
+
+.sin-resultados {
+    text-align: center; 
+    padding: 30px; 
+    color: #7a7a7a;
+}
+
+/* --- MEJORAS PARA EL PERFIL DE USUARIO --- */
+.alerta-exito {
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 25px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.usuario-info-texto {
+    text-align: center; 
+    color: #5c5c5c; 
+    margin-bottom: 35px; 
+    font-size: 1.05em;
+}
+
+.nombre-resaltado {
+    color: #c5a059; 
+    font-weight: 700;
+}
+
+.separador-perfil {
+    margin-top: 30px; 
+    border-top: 1px solid #f4f1ea; 
+    padding-top: 20px;
+}
+
+/* --- ETIQUETAS DE ROL (PILLS) --- */
+.rol-pill {
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.85em;
+    color: white;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.pill-admin { background-color: #a94442; }
+.pill-directiva { background-color: #c5a059; }
+.pill-profesor { background-color: #5c5c5c; }
+.pill-musico { background-color: #8c9091; }
+
+.tag-sesion-activa {
+    color: #b08d48;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+/* --- FIX PARA TABLAS RESPONSIVAS --- */
+/* Esta regla permite que las tablas no rompan el diseño en el móvil, permitiendo un scroll horizontal */
+.tabla-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    min-width: 600px; /* Evita que las columnas se aplasten demasiado */
+    border-collapse: collapse;
+}
+
+th, td {
+    white-space: nowrap;
+    padding: 12px 15px;
+}
+
+/* --- AJUSTE ESPECÍFICO PARA EL CALENDARIO EN MÓVIL --- */
+@media (max-width: 600px) {
+    .calendario-wrapper {
+        overflow-x: auto;         /* Permite el deslizamiento horizontal si no cabe */
+        padding: 15px;            /* Reduce un poco el espacio interno para ganar aire */
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .calendario-grid {
+        min-width: 650px;         /* Obligamos al calendario a mantener un ancho mínimo legible */
+        gap: 5px;                 /* Estrechamos un poco los huecos entre días */
+    }
+
+    .dia-numero {
+        min-height: 70px;         /* Reducimos un poco la altura para que no sea eterno el scroll vertical */
+        padding: 5px;
+    }
+
+    .texto-evento-calendario {
+        font-size: 0.6em;         /* Ajustamos el tamaño de la letra del evento */
+    }
+}
+/* --- CABECERA RESPONSIVA --- */
+/* Ajustes para que el menú superior se organice en columna cuando no hay espacio lateral */
+.portada-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 20px;
+    background-color: #fcfaf7;
+}
+
+@media (max-width: 600px) {
+    .portada-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 10px;
+    }
+
+    .navegacion-header {
+        width: 100%;
+        justify-content: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        border-top: 1px solid #eee;
+        padding-top: 15px;
+    }
+    
+    .separador-nav {
+        display: none;
+    }
+}

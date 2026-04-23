@@ -1,203 +1,163 @@
 <?php
-// 1. CONEXIÓN Y SEGURIDAD
+// --- INICIO DEL BLOQUE PHP: Lógica de datos y seguridad ---
+
+// 1. Cargamos la conexión a la base de datos (db.php ya activa la sesión).
 include 'includes/db.php';
 
-// (Lo de siempre: si no hay sesión, fuera)
+// 2. SEGURIDAD: Si no hay sesión iniciada, el usuario no puede estar aquí.
 if (!isset($_SESSION['usuario_logueado'])) {
     header("Location: login.php");
     exit();
 }
 
-// 2.CONSTRUCCIÓN DE LA CONSULTA SQL
+// 3. ROLES Y PERMISOS:
+// Obtenemos el rango del usuario (Admin, Directiva o Músico).
+$rol = isset($_SESSION['rol']) ? $_SESSION['rol'] : 'Músico';
+// Definimos si el usuario tiene permiso para añadir, editar o borrar.
+$puede_gestionar = ($rol == 'Administrador' || $rol == 'admin' || $rol == 'Directiva');
 
-// Empiezo con la consulta básica: "Traéme a todo el mundo"
-$sql = "SELECT * FROM musicos";
+// 4. LÓGICA DE BÚSQUEDA:
+// Capturamos el texto del buscador y lo "limpiamos" con escape_string para evitar Inyección SQL.
+$busqueda = isset($_GET['busqueda']) ? mysqli_real_escape_string($db, $_GET['busqueda']) : "";
 
+// Si hay una búsqueda, preparamos el "filtro" (WHERE) para la consulta SQL.
+$whereSQL = !empty($busqueda) ? " WHERE nombre LIKE '%$busqueda%' OR apellidos LIKE '%$busqueda%' OR instrumento LIKE '%$busqueda%' OR familia LIKE '%$busqueda%' OR email LIKE '%$busqueda%'" : "";
 
-// PASO A: EL BUSCADOR
-// Inicializo la variable vacía por si acaso no buscan nada
-$busqueda = "";
+// 5. LÓGICA DE ORDENACIÓN:
+// Decidimos por qué columna ordenar y en qué dirección (Ascendente o Descendente).
+$columna_orden = isset($_GET['col']) ? mysqli_real_escape_string($db, $_GET['col']) : 'apellidos';
+$orden_dir = (isset($_GET['orden']) && $_GET['orden'] == 'DESC') ? 'DESC' : 'ASC';
 
-// Compruebo: ¿Ha escrito alguien algo en la cajita de búsqueda?
-if (isset($_GET['busqueda']) && !empty($_GET['busqueda'])) {
-    
-    // Limpio el texto por seguridad
-    $busqueda = mysqli_real_escape_string($db, $_GET['busqueda']);
-    
-    // Añado la cláusula WHERE a la consulta básica.
-    // El operador 'LIKE' con los porcentajes (%) significa "que contenga este texto".
-    // Uso 'OR' para buscar en TODAS las columnas a la vez.
-    $sql .= " WHERE nombre LIKE '%$busqueda%' 
-              OR apellidos LIKE '%$busqueda%' 
-              OR instrumento LIKE '%$busqueda%'
-              OR familia LIKE '%$busqueda%'
-              OR telefono LIKE '%$busqueda%'
-              OR email LIKE '%$busqueda%'";
-}
+// 6. CONSULTA SQL FINAL:
+// Unimos la búsqueda, el orden y la dirección en una sola orden para la base de datos.
+$sql = "SELECT * FROM musicos $whereSQL ORDER BY $columna_orden $orden_dir";
+$resultado = mysqli_query($db, $sql);
 
+// Preparamos una variable para que, al ordenar, no se nos borre lo que habíamos buscado.
+$query_busqueda = !empty($busqueda) ? "&busqueda=" . urlencode($busqueda) : "";
 
-// PASO B: LA ORDENACIÓN (Clic en los encabezados)
-// Miro si en la URL me piden ordenar por alguna columna (?col=instrumento)
-$columna_orden = isset($_GET['col']) ? $_GET['col'] : null;
-
-// SEGURIDAD EXTRA: Lista blanca.
-// Solo permito ordenar por estas columnas exactas. Si alguien intenta poner trucos raros en la URL, lo ignoro.
-$columnas_permitidas = ['nombre', 'apellidos', 'instrumento', 'familia', 'telefono', 'email', 'fecha_alta'];
-
-// Si la columna que me piden es válida...
-if ($columna_orden && in_array($columna_orden, $columnas_permitidas)) {
-    // ...añado el ORDER BY a la consulta
-    $sql .= " ORDER BY " . $columna_orden . " ASC";
-} else {
-    // Si no me piden nada (o es inválido), ordeno por Apellidos por defecto para que la lista se vea ordenada.
-    $sql .= " ORDER BY apellidos ASC";
-}
-
-
-// PASO C: EJECUTAR LA CONSULTA FINAL
-// Ahora que ya tengo la frase SQL completa (SELECT + WHERE + ORDER BY), la lanzo.
-$consulta = mysqli_query($db, $sql);
+// --- FIN DEL BLOQUE PHP ---
 ?>
 
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Gestión de Músicos</title>
+    <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantilla - Banda de Música</title>
     <link rel="stylesheet" href="css/estilos.css?v=<?php echo time(); ?>">
 </head>
 <body>
 
-    <h1>Listado de Músicos</h1>
-
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-        <div>
-            <a href="crear_musico.php" class="btn">Añadir Nuevo Músico 🎶</a>
-            <a href="index.php" class="btn" >🏠 Volver al Manú Principal</a>
+    <div class="portada-header">
+        <div class="user-info texto-elegante">
+            Hola, <span class="nombre-usuario"><?php echo htmlspecialchars(ucfirst($_SESSION['usuario_logueado'])); ?></span>
+            <span class="rol-tag"><?php echo $rol; ?></span>
+        </div>
+        <div class="navegacion-header">
+            <a href="index.php" class="texto-elegante enlace-nav">Inicio</a>
+            <span class="separador-nav">|</span>
+            <a href="perfil.php" class="texto-elegante enlace-nav">Ajustes</a>
+            <span class="separador-nav">|</span>
+            <a href="logout.php" class="texto-elegante enlace-nav color-burdeos enlace-logout">Cerrar Sesión</a>
         </div>
     </div>
-    
-    <form action="musicos.php" method="GET" class="buscador-form">
-        
-        <input type="text" name="busqueda" placeholder="Buscar por nombre, familia, instrumento..." value="<?php echo $busqueda; ?>">
-        
-        <input type="submit" value="Buscar 🔍" class="btn" style="margin-bottom:0;">
-        
-        <?php if($busqueda != "") { ?>
-            <a href="musicos.php" class="btn" style="background-color: gray; margin-bottom:0;">Ver todos</a>
-        <?php } ?>
-    </form>
 
-    <?php if(isset($_SESSION['mensaje'])) { ?>
-        <div id="mensaje-flash" class="alerta alerta-<?php echo $_SESSION['tipo_mensaje']; ?>">
-            <?php echo $_SESSION['mensaje']; ?>
+    <div class="mini-banner-interior" style="background-image: url('https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=1920&q=80');">
+        <h1>Plantilla de Músicos</h1>
+    </div>
+
+    <div class="contenedor-interior">
+
+        <div class="fila-acciones-premium">
+            <form method="GET" action="musicos.php" class="formulario-busqueda">
+                <input type="text" name="busqueda" value="<?php echo htmlspecialchars($busqueda); ?>" placeholder="Buscar músico, instrumento o email..." class="input-form">
+                <button type="submit" class="btn btn-buscar">
+                    <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; fill: white; margin-right: 5px;">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                    </svg>
+                    Buscar
+                </button>
+                <?php if (!empty($busqueda)): ?>
+                    <a href="musicos.php" class="btn-gris">Limpiar</a>
+                <?php endif; ?>
+            </form>
+
+            <?php if ($puede_gestionar): ?>
+                <a href="crear_musico.php" class="btn">
+                    <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: white; margin-right: 5px;">
+                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                    </svg>
+                    Añadir Músico
+                </a>
+            <?php endif; ?>
         </div>
-        <?php unset($_SESSION['mensaje'], $_SESSION['tipo_mensaje']); ?>
-    <?php } ?>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Apellidos 
-                    <?php if ($columna_orden == 'apellidos') { ?>
-                        <a href="musicos.php?busqueda=<?php echo $busqueda; ?>" class="ordenar-link orden-activo" title="Quitar orden">✕</a>
-                    <?php } else { ?>
-                        <a href="musicos.php?col=apellidos&busqueda=<?php echo $busqueda; ?>" class="ordenar-link" title="Ordenar A-Z">▼</a>
-                    <?php } ?>
-                </th>
+        <div class="tabla-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th><a href="?col=nombre&orden=<?php echo ($orden_dir == 'ASC' && $columna_orden == 'nombre') ? 'DESC' : 'ASC'; ?><?php echo $query_busqueda; ?>">Nombre <?php echo ($columna_orden == 'nombre') ? ($orden_dir == 'ASC' ? '▼' : '▲') : ''; ?></a></th>
+                        <th><a href="?col=apellidos&orden=<?php echo ($orden_dir == 'ASC' && $columna_orden == 'apellidos') ? 'DESC' : 'ASC'; ?><?php echo $query_busqueda; ?>">Apellidos <?php echo ($columna_orden == 'apellidos') ? ($orden_dir == 'ASC' ? '▼' : '▲') : ''; ?></a></th>
+                        <th><a href="?col=instrumento&orden=<?php echo ($orden_dir == 'ASC' && $columna_orden == 'instrumento') ? 'DESC' : 'ASC'; ?><?php echo $query_busqueda; ?>">Instrumento <?php echo ($columna_orden == 'instrumento') ? ($orden_dir == 'ASC' ? '▼' : '▲') : ''; ?></a></th>
+                        <th><a href="?col=familia&orden=<?php echo ($orden_dir == 'ASC' && $columna_orden == 'familia') ? 'DESC' : 'ASC'; ?><?php echo $query_busqueda; ?>">Familia <?php echo ($columna_orden == 'familia') ? ($orden_dir == 'ASC' ? '▼' : '▲') : ''; ?></a></th>
+                        <th>Teléfono</th>
+                        <th>Email</th>
+                        <?php if ($puede_gestionar) echo "<th>Gestión</th>"; ?>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (mysqli_num_rows($resultado) > 0): ?>
+                        <?php while ($musico = mysqli_fetch_assoc($resultado)): ?>
+                            <tr>
+                                <td class="celda-principal"><?php echo htmlspecialchars($musico['nombre']); ?></td>
+                                <td><?php echo htmlspecialchars($musico['apellidos']); ?></td>
+                                <td class="texto-instrumento"><?php echo htmlspecialchars($musico['instrumento']); ?></td>
+                                <td><span class="celda-secundaria"><?php echo htmlspecialchars($musico['familia']); ?></span></td>
+                                <td><?php echo htmlspecialchars($musico['telefono']); ?></td>
+                                <td class="celda-secundaria">
+                                    <?php if (!empty($musico['email'])): ?>
+                                        <a href="mailto:<?php echo htmlspecialchars($musico['email']); ?>" class="enlace-email">
+                                            <?php echo htmlspecialchars($musico['email']); ?>
+                                        </a>
+                                    <?php else: ?>
+                                        <span class="texto-informativo-vacio">-</span>
+                                    <?php endif; ?>
+                                </td>
+                                <?php if ($puede_gestionar): ?>
+                                    <td class="celda-acciones">
+                                        <a href="editar_musico.php?id=<?php echo $musico['id_musico']; ?>" class="btn-icono color-gris-icon" title="Editar">
+                                            <svg class="icono-svg" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" /></svg>
+                                        </a>
+                                        <a href="borrar_musico.php?id=<?php echo $musico['id_musico']; ?>" class="btn-icono color-burdeos" title="Borrar" onclick="return confirm('¿Seguro que deseas eliminar a este músico?')">
+                                            <svg class="icono-svg" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" /></svg>
+                                        </a>
+                                    </td>
+                                <?php endif; ?>
+                            </tr>
+                        <?php endwhile; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="<?php echo $puede_gestionar ? '7' : '6'; ?>" class="sin-resultados">
+                                No se han encontrado músicos con ese criterio de búsqueda.
+                            </td>
+                        </tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
 
-                <th>Nombre 
-                    <?php if ($columna_orden == 'nombre') { ?>
-                        <a href="musicos.php?busqueda=<?php echo $busqueda; ?>" class="ordenar-link orden-activo" title="Quitar orden">✕</a>
-                    <?php } else { ?>
-                        <a href="musicos.php?col=nombre&busqueda=<?php echo $busqueda; ?>" class="ordenar-link" title="Ordenar A-Z">▼</a>
-                    <?php } ?>
-                </th>
+        <div class="contenedor-volver">
+            <a href="index.php" class="btn-volver">
+                <svg class="icono-svg" style="margin-right:8px;" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" /></svg>
+                Volver al inicio
+            </a>
+        </div>
+    </div>
 
-                <th>Instrumento 
-                    <?php if ($columna_orden == 'instrumento') { ?>
-                        <a href="musicos.php?busqueda=<?php echo $busqueda; ?>" class="ordenar-link orden-activo" title="Quitar orden">✕</a>
-                    <?php } else { ?>
-                        <a href="musicos.php?col=instrumento&busqueda=<?php echo $busqueda; ?>" class="ordenar-link" title="Ordenar A-Z">▼</a>
-                    <?php } ?>
-                </th>
-                
-                <th>Familia 
-                    <?php if ($columna_orden == 'familia') { ?>
-                        <a href="musicos.php?busqueda=<?php echo $busqueda; ?>" class="ordenar-link orden-activo" title="Quitar orden">✕</a>
-                    <?php } else { ?>
-                        <a href="musicos.php?col=familia&busqueda=<?php echo $busqueda; ?>" class="ordenar-link" title="Ordenar A-Z">▼</a>
-                    <?php } ?>
-                </th>
-                
-                <th>Teléfono 
-                    <?php if ($columna_orden == 'telefono') { ?>
-                        <a href="musicos.php?busqueda=<?php echo $busqueda; ?>" class="ordenar-link orden-activo" title="Quitar orden">✕</a>
-                    <?php } else { ?>
-                        <a href="musicos.php?col=telefono&busqueda=<?php echo $busqueda; ?>" class="ordenar-link" title="Ordenar A-Z">▼</a>
-                    <?php } ?>
-                </th>
-
-                <th>Email 
-                    <?php if ($columna_orden == 'email') { ?>
-                        <a href="musicos.php?busqueda=<?php echo $busqueda; ?>" class="ordenar-link orden-activo" title="Quitar orden">✕</a>
-                    <?php } else { ?>
-                        <a href="musicos.php?col=email&busqueda=<?php echo $busqueda; ?>" class="ordenar-link" title="Ordenar A-Z">▼</a>
-                    <?php } ?>
-                </th>
-
-                <th>Fecha alta 
-                    <?php if ($columna_orden == 'fecha_alta') { ?>
-                        <a href="musicos.php?busqueda=<?php echo $busqueda; ?>" class="ordenar-link orden-activo" title="Quitar orden">✕</a>
-                    <?php } else { ?>
-                        <a href="musicos.php?col=fecha_alta&busqueda=<?php echo $busqueda; ?>" class="ordenar-link" title="Ordenar A-Z">▼</a>
-                    <?php } ?>
-                </th>
-
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php
-            // Si la búsqueda no trajo nada
-            if(mysqli_num_rows($consulta) == 0) {
-                echo "<tr><td colspan='8' style='text-align:center; padding: 20px;'>No se encontraron resultados.</td></tr>";
-            }
-
-            // Bucle normal para pintar filas
-            while ($fila = mysqli_fetch_assoc($consulta)) {
-            ?>
-                <tr>
-                    <td><?php echo $fila['apellidos']; ?></td>
-                    <td><?php echo $fila['nombre']; ?></td>
-                    <td><?php echo $fila['instrumento']; ?></td>
-                    <td><?php echo $fila['familia']; ?></td>
-                    <td><?php echo $fila['telefono']; ?></td>
-                    <td><?php echo $fila['email']; ?></td>
-                    <td><?php echo date("d-m-Y", strtotime($fila['fecha_alta'])); ?></td>
-                    <td>
-                        <a href="editar_musico.php?id=<?php echo $fila['id_musico']; ?>">✏️ Editar</a>
-                        |
-                        <a href="borrar_musico.php?id=<?php echo $fila['id_musico']; ?>"
-                            onclick="return confirm('¿Seguro que quieres borrar a este músico?');" style="color:red;">🗑️ Borrar</a>
-                    </td>
-                </tr>
-            <?php } ?>
-        </tbody>
-    </table>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            var mensaje = document.getElementById('mensaje-flash');
-            if (mensaje) {
-                setTimeout(function() {
-                    mensaje.style.transition = "opacity 0.5s ease";
-                    mensaje.style.opacity = "0";
-                    setTimeout(function() { mensaje.style.remove(); }, 500);
-                }, 3000);
-            }
-        });
-    </script>
+    <footer class="footer-intranet">
+        <p>&copy; <?php echo date('Y'); ?> Banda de Música. Plataforma de Gestión Interna.</p>
+        <p>Proyecto de Fin de Grado desarrollado por <span class="firma-creadora">Lorena Herranz Pascual</span></p>
+    </footer>
 
 </body>
 </html>

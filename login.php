@@ -1,92 +1,104 @@
 <?php
-// Conexión y comprobación de sesión 
+// --- INICIO DEL BLOQUE PHP: Lógica de autenticación ---
+
+// 1. Cargamos la conexión a la base de datos (db.php ya activa session_start).
 include 'includes/db.php';
 
-
-
+// 2. CONTROL DE FLUJO: Si el usuario ya está dentro (sesión activa),
+// no debe ver el login. Lo mandamos directo al panel de control (index.php).
 if (isset($_SESSION['usuario_logueado'])) {
     header("Location: index.php");
     exit();
 }
 
-$error = ""; // Variable vacía para guardar el mensaje si se equivoca al escribir
+// Inicializamos la variable de error vacía.
+$error = "";
 
-//PROCESAR EL FORMULARIO
-// Entramos aquí solo si ha pulsado el botón "Entrar"
-if (isset($_POST['login'])) {
-    
-    // Limpio el nombre de usuario por seguridad (evitar caracteres raros en la SQL)
+// 3. PROCESAMIENTO DEL FORMULARIO: Solo se ejecuta al pulsar "Acceder" (POST).
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+
+    // SEGURIDAD TFG (Sanitización): Limpiamos el nombre de usuario.
+    // mysqli_real_escape_string evita ataques de Inyección SQL.
     $usuario = mysqli_real_escape_string($db, $_POST['usuario']);
-    $password = $_POST['password']; // La contraseña la cojo tal cual la escribe
 
-    // PASO A: Buscar al usuario en la base de datos por su nombre
-    $sql = "SELECT * FROM usuarios WHERE nombre_usuario = '$usuario'";
+    // Capturamos la contraseña tal cual (la verificaremos mediante hash).
+    $password = $_POST['password'];
+
+    // 4. CONSULTA SQL: Buscamos al usuario en la base de datos por su nombre.
+    $sql = "SELECT id_usuario, password, rol FROM usuarios WHERE nombre_usuario = '$usuario'";
     $resultado = mysqli_query($db, $sql);
 
-    // PASO B: Comprobar si he encontrado EXACTAMENTE a una persona
-    if ($resultado && mysqli_num_rows($resultado) == 1) {
-        
-        // Saco los datos de ese usuario de la base de datos
-        $datos_usuario = mysqli_fetch_assoc($resultado);
-        
-        // PASO C: Verificar la contraseña (LO MÁS IMPORTANTE)
-        // password_verify es una función de PHP que compara la contraseña que ha escrito
-        // con la contraseña encriptada (hash) que tenemos guardada.
-        if (password_verify($password, $datos_usuario['password'])) {
-            
-            // ¡Login correcto! Guardo sus datos en la sesión
-            $_SESSION['usuario_logueado'] = true; // Esta es la "llave" de acceso
-            $_SESSION['id_usuario'] = $datos_usuario['id_usuario'];
-            $_SESSION['nombre_usuario'] = $datos_usuario['nombre_usuario'];
-            $_SESSION['rol'] = $datos_usuario['rol']; // Guardo si es admin o usuario normal
-            
-            // Preparo el mensaje de bienvenida
-            $_SESSION['mensaje'] = "¡Bienvenida de nuevo, " . $datos_usuario['nombre_usuario'] . "! 👋";
-            $_SESSION['tipo_mensaje'] = "exito";
+    // 5. VERIFICACIÓN DE EXISTENCIA: ¿Existe ese usuario?
+    if (mysqli_num_rows($resultado) == 1) {
+        $fila = mysqli_fetch_assoc($resultado);
 
-            // Lo mando al panel principal
+        // --- PUNTO CLAVE TFG: VERIFICACIÓN CRIPTOGRÁFICA ---
+        // Usamos password_verify(). Esta función toma la clave escrita y la compara
+        // con el hash BCRYPT guardado en la base de datos.
+        if (password_verify($password, $fila['password'])) {
+
+            // ÉXITO: Creamos la "Llave Virtual" (Sesión).
+            // Guardamos datos clave para que el resto de la App sepa quién es el usuario.
+            $_SESSION['usuario_logueado'] = $usuario;
+            $_SESSION['id_usuario'] = $fila['id_usuario'];
+            $_SESSION['rol'] = $fila['rol'];
+
+            // Redirección al panel principal.
             header("Location: index.php");
             exit();
-            
+
         } else {
-            // El usuario existe, pero la contraseña está mal
+            // Error: El usuario existe pero la contraseña no coincide con el hash.
             $error = "Contraseña incorrecta.";
         }
     } else {
-        // No ha encontrado a nadie con ese nombre de usuario
+        // Error: No hay ningún registro con ese nombre de usuario.
         $error = "El usuario no existe.";
     }
 }
+// --- FIN DEL BLOQUE PHP ---
 ?>
 
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Iniciar Sesión - Banda de Música</title>
+    <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso - Banda de Música</title>
     <link rel="stylesheet" href="css/estilos.css?v=<?php echo time(); ?>">
 </head>
-<body class="cuerpo-login">
-    
-    <div class="login-container">
-        <span class="login-icon">🔐</span>
-        <h2 style="margin-top:0;">Acceso Privado</h2>
-        <p style="color:#666; margin-bottom:20px;">Gestión de Banda de Música</p>
 
-        <?php if(!empty($error)) { ?>
-            <div class="error-msg"><?php echo $error; ?></div>
+<body class="body-login"> <div class="login-card">
+        <h2 class="texto-elegante titulo-login">Acceso a la plataforma</h2>
+
+        <?php if ($error != "") { ?>
+            <div class="alerta-error-login">
+                <?php echo htmlspecialchars($error); ?>
+            </div>
         <?php } ?>
 
-        <form action="login.php" method="POST" autocomplete="off" style="box-shadow:none; padding:0; max-width:100%;">
-            
-            <label style="text-align:left;">Usuario:</label>
-            <input type="text" name="usuario" required autocomplete="off">
+        <form action="login.php" method="POST" autocomplete="off" class="formulario-login">
 
-            <label style="text-align:left;">Contraseña:</label>
-            <input type="password" name="password" required autocomplete="new-password">
+            <div class="grupo-form">
+                <label>Nombre de Usuario</label>
+                <input type="text" name="usuario" class="input-form" required placeholder="Tu usuario" autocomplete="new-password">
+            </div>
 
-            <input type="submit" name="login" value="Entrar">
+            <div class="grupo-form">
+                <label>Contraseña</label>
+                <input type="password" name="password" class="input-form" required placeholder="Tu clave" autocomplete="new-password">
+            </div>
+
+            <button type="submit" class="btn btn-acceso">
+                Acceder
+                <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;">
+                    <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+                </svg>
+            </button>
         </form>
+
+        <p class="pie-login">
+            Área privada exclusiva para los miembros de la banda.
+        </p>
     </div>
 
 </body>
