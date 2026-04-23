@@ -65,4 +65,4 @@ Configuración: Edita el archivo includes/db.php con tus credenciales locales (h
 Acceso: Inicia la aplicación desde index.php en tu navegador.
 
 ✒️ Desarrollado por
-Lorena Herranz Pascual - TuPerfilDeGitHub
+Lorena Herranz Pascual
