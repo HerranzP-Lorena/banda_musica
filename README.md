@@ -1,5 +1,5 @@
-BandManager - Intranet de Gestión Musical
-BandManager es una aplicación web integral diseñada para la digitalización y gestión operativa de bandas de música y asociaciones culturales. Esta plataforma permite centralizar los recursos musicales, la planificación de eventos y la administración de los integrantes en un entorno privado y seguro.
+AdagioApp: Plataforma de Gestión de Bandas de Música
+AdagioApp es una aplicación web integral diseñada para la digitalización y gestión operativa de bandas de música y asociaciones culturales. Esta plataforma permite centralizar los recursos musicales, la planificación de eventos y la administración de los integrantes en un entorno privado y seguro.
 
 🛠️ Stack Tecnológico
 El proyecto ha sido desarrollado utilizando un entorno LAMP/WAMP estándar para garantizar su portabilidad y estabilidad:
