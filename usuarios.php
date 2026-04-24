@@ -145,7 +145,7 @@ $resultado = mysqli_query($db, $sql);
     </div>
 
     <footer class="footer-intranet">
-        <p>&copy; <?php echo date('Y'); ?> Banda de Música. Plataforma de Gestión Interna.</p>
+        <p>&copy; <?php echo date('Y'); ?> AdagioApp: Plataforma de Gestión de Bandas de Música</p>
         <p>Proyecto de Fin de Grado desarrollado por <span class="firma-creadora">Lorena Herranz Pascual</span></p>
     </footer>
 

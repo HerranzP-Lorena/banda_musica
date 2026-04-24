@@ -20,7 +20,7 @@ $rol = isset($_SESSION['rol']) ? $_SESSION['rol'] : 'Músico';
 
 <!DOCTYPE html>
 <html lang="es"> <head>
-    <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Gestión de Banda de Música</title>
+    <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>AdagioApp</title>
     <link rel="stylesheet" href="css/estilos.css?v=<?php echo time(); ?>">
 </head>
 <body>
@@ -38,8 +38,8 @@ $rol = isset($_SESSION['rol']) ? $_SESSION['rol'] : 'Músico';
     </div>
 
     <div class="bienvenida-hero">
-        <h1 class="texto-elegante hero-titulo">Gestión de nuestra Banda de Música</h1>
-        <p class="hero-subtitulo">Bienvenidos</p>
+        <h1 class="texto-elegante hero-titulo">Bienvenidos a AdagioApp</h1>
+        <p class="hero-subtitulo">Gestión y organización de nuestra Banda de Música</p>
     </div>
 
     <div class="grid-fotos-menu">
@@ -88,7 +88,7 @@ $rol = isset($_SESSION['rol']) ? $_SESSION['rol'] : 'Músico';
     </div>
 
     <footer class="footer-intranet">
-        <p>&copy; <?php echo date('Y'); ?> Banda de Música. Plataforma de Gestión Interna.</p>
+        <p>&copy; <?php echo date('Y'); ?> AdagioApp: Plataforma de Gestión de Bandas de Música</p>
         <p>Proyecto de Fin de Grado desarrollado por <span class="firma-creadora">Lorena Herranz Pascual</span></p>
     </footer>
 

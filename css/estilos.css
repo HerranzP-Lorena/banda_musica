@@ -494,56 +494,7 @@ tr:hover {
     background-color: #e0d9c8;
     transform: translateY(-2px);
 }
-/* --- RESET TOTAL DE SIMETRÍA PARA BOTONES DE TABLA --- */
 
-/* Aplicamos las reglas a ambos a la vez para garantizar igualdad absoluta */
-.btn-video-historial, 
-.btn-accion-tabla {
-    /* 1. Forzamos comportamiento de caja flexible y centrada */
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    vertical-align: middle !important; /* Evita que uno flote más arriba que otro */
-
-    /* 2. Dimensiones bloqueadas al píxel */
-    height: 34px !important;       /* Altura fija */
-    padding: 0 12px !important;     /* Relleno lateral exacto */
-    margin: 0 !important;           /* Eliminamos cualquier margen rebelde */
-    
-    /* 3. Tipografía y alineación de texto */
-    font-size: 13px !important;
-    line-height: 1 !important;      /* Crucial: el texto no empuja el botón */
-    font-weight: 600 !important;
-    text-decoration: none !important;
-    white-space: nowrap !important; /* El texto nunca saltará de línea */
-    
-    /* 4. Estructura de la caja */
-    box-sizing: border-box !important; /* El borde NO suma tamaño extra */
-    border-radius: 6px !important;
-    gap: 8px !important;            /* Espacio exacto entre icono y texto */
-}
-
-/* 5. Control de los iconos para que no ensanchen el botón */
-.btn-video-historial svg, 
-.btn-accion-tabla svg {
-    width: 15px !important;
-    height: 15px !important;
-    display: block !important;
-    flex-shrink: 0 !important;
-}
-
-/* 6. Identidad de color para cada uno */
-.btn-video-historial {
-    background-color: #a94442 !important;
-    color: #ffffff !important;
-    border: none !important;
-}
-
-.btn-accion-tabla {
-    background-color: #f1ede4 !important;
-    color: #b08d48 !important;
-    border: 1px solid #e0d9c8 !important;
-}
 
 /* --- 7. PIE DE PÁGINA (FOOTER) --- */
 .footer-intranet {
