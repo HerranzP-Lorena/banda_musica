@@ -24,10 +24,10 @@ if ($rol != 'Administrador' && $rol != 'admin' && $rol != 'Directiva') {
 // 5. CARGA DE DATOS EXISTENTES (MÉTODO GET):
 // Al hacer clic en "Editar" desde la agenda, el ID nos llega por la dirección URL.
 if (isset($_GET['id'])) {
-    
+
     // SEGURIDAD TFG: Convertimos el ID a número entero (int) para evitar hackeos en la URL.
-    $id = (int)$_GET['id'];
-    
+    $id = (int) $_GET['id'];
+
     // Buscamos la actuación concreta en la base de datos para cargar sus datos actuales.
     $query = "SELECT * FROM actuaciones WHERE id_actuacion = $id";
     $result = mysqli_query($db, $query);
@@ -37,7 +37,7 @@ if (isset($_GET['id'])) {
         $fila = mysqli_fetch_assoc($result); // Extraemos los datos como un array asociativo.
         $fecha = $fila['fecha'];
         $hora = $fila['hora'];
-        $tipo = $fila['tipo']; 
+        $tipo = $fila['tipo'];
         $lugar = $fila['lugar'];
         $descripcion = $fila['descripcion'];
     } else {
@@ -50,20 +50,20 @@ if (isset($_GET['id'])) {
 // 6. PROCESAMIENTO DE LA ACTUALIZACIÓN (MÉTODO POST):
 // Se ejecuta cuando el usuario pulsa el botón "Actualizar Evento".
 if (isset($_POST['actualizar'])) {
-    
+
     // Recuperamos el ID del campo oculto (input hidden) y lo saneamos.
-    $id = (int)$_POST['id_actuacion'];
-    
+    $id = (int) $_POST['id_actuacion'];
+
     // SEGURIDAD TFG: Limpiamos los textos introducidos para evitar Inyecciones SQL.
     $fecha = mysqli_real_escape_string($db, $_POST['fecha']);
     $hora = mysqli_real_escape_string($db, $_POST['hora']);
-    $tipo = mysqli_real_escape_string($db, $_POST['tipo']); 
+    $tipo = mysqli_real_escape_string($db, $_POST['tipo']);
     $lugar = mysqli_real_escape_string($db, $_POST['lugar']);
     $descripcion = mysqli_real_escape_string($db, $_POST['descripcion']);
-    
+
     // Preparamos la sentencia SQL de actualización (UPDATE).
     $query = "UPDATE actuaciones SET fecha = '$fecha', hora = '$hora', tipo = '$tipo', lugar = '$lugar', descripcion = '$descripcion' WHERE id_actuacion = $id";
-    
+
     // Ejecutamos la orden en la base de datos.
     $resultado = mysqli_query($db, $query);
 
@@ -83,15 +83,21 @@ if (isset($_POST['actualizar'])) {
 ?>
 
 <!DOCTYPE html>
-<html lang="es"> <head>
-    <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Editar Actuación - Banda de Música</title>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Actuación - Banda de Música</title>
     <link rel="stylesheet" href="css/estilos.css?v=<?php echo time(); ?>">
 </head>
+
 <body>
 
     <div class="portada-header">
         <div class="user-info texto-elegante">
-            Hola, <span class="nombre-usuario"><?php echo htmlspecialchars(ucfirst($_SESSION['usuario_logueado'])); ?></span> 
+            Hola, <span
+                class="nombre-usuario"><?php echo htmlspecialchars(ucfirst($_SESSION['usuario_logueado'])); ?></span>
             <span class="rol-tag"><?php echo $rol; ?></span>
         </div>
         <div class="navegacion-header">
@@ -99,63 +105,83 @@ if (isset($_POST['actualizar'])) {
             <span class="separador-nav">|</span>
             <a href="actuaciones.php" class="texto-elegante enlace-nav">Agenda</a>
             <span class="separador-nav">|</span>
-            <a href="logout.php" class="texto-elegante enlace-nav color-burdeos" style="font-weight:600;">Cerrar Sesión</a>
+            <a href="logout.php" class="texto-elegante enlace-nav color-burdeos" style="font-weight:600;">Cerrar
+                Sesión</a>
         </div>
     </div>
 
-    <div class="mini-banner-interior" style="background-image: url('https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=1920&q=80');">
+    <div class="mini-banner-interior"
+        style="background-image: url('https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=1920&q=80');">
         <h1>Editar Actuación</h1>
     </div>
 
     <div class="contenedor-interior">
-        
+
         <div class="formulario-caja">
             <h2 class="texto-elegante titulo-mes-calendario">Modificar Evento</h2>
 
-            <?php if(isset($error)) { ?>
+            <?php if (isset($error)) { ?>
                 <div class="alerta-error">
                     <?php echo $error; ?>
                 </div>
             <?php } ?>
 
             <form action="editar_actuacion.php" method="POST">
-                
+
                 <input type="hidden" name="id_actuacion" value="<?php echo $id; ?>">
 
                 <div class="grupo-form">
                     <label>Fecha del evento:</label>
-                    <input type="date" name="fecha" class="input-form" value="<?php echo htmlspecialchars($fecha); ?>" required>
+                    <input type="date" name="fecha" class="input-form" value="<?php echo htmlspecialchars($fecha); ?>"
+                        required>
                 </div>
 
                 <div class="grupo-form">
                     <label>Hora de convocatoria:</label>
-                    <input type="time" name="hora" class="input-form" value="<?php echo htmlspecialchars($hora); ?>" required>
+                    <input type="time" name="hora" class="input-form" value="<?php echo htmlspecialchars($hora); ?>"
+                        required>
                 </div>
 
                 <div class="grupo-form">
                     <label>Tipo de Actuación:</label>
-                    <input type="text" name="tipo" class="input-form" value="<?php echo htmlspecialchars($tipo); ?>" required>
+                    <input type="text" name="tipo" class="input-form" value="<?php echo htmlspecialchars($tipo); ?>"
+                        required>
                 </div>
 
                 <div class="grupo-form">
                     <label>Lugar / Localización:</label>
-                    <input type="text" name="lugar" class="input-form" value="<?php echo htmlspecialchars($lugar); ?>" required>
+                    <input type="text" name="lugar" class="input-form" value="<?php echo htmlspecialchars($lugar); ?>"
+                        required>
                 </div>
 
                 <div class="grupo-form">
                     <label>Detalles / Descripción:</label>
-                    <textarea name="descripcion" class="input-form" rows="4"><?php echo htmlspecialchars($descripcion); ?></textarea>
+                    <textarea name="descripcion" class="input-form"
+                        rows="4"><?php echo htmlspecialchars($descripcion); ?></textarea>
                 </div>
+
+                <div class="grupo-formulario">
+                    <label for="video_url" class="label-elegante">Enlace Multimedia (YouTube/Vimeo):</label>
+                    <input type="url" name="video_url" id="video_url" class="input-form"
+                        value="<?php echo htmlspecialchars($fila['video_url']); ?>"
+                        placeholder="https://www.youtube.com/watch?v=...">
+                    <small class="texto-informativo-vacio">Deja este campo vacío si quieres eliminar el vídeo
+                        actual.</small>
+                </div>
+
+
+
 
                 <div class="botones-area">
                     <button type="submit" name="actualizar" class="btn">
                         Actualizar Evento
                     </button>
-                    
+
                     <a href="actuaciones.php" class="btn-gris">
                         Cancelar y volver
                     </a>
                 </div>
+
             </form>
         </div>
 
@@ -167,4 +193,5 @@ if (isset($_POST['actualizar'])) {
     </footer>
 
 </body>
+
 </html>

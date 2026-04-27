@@ -84,45 +84,48 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         
         <div class="formulario-caja">
             
-            <h2 class="texto-elegante titulo-mes-calendario">Ajustes de Seguridad</h2>
+    <h2 class="texto-elegante titulo-mes-calendario">Ajustes de Seguridad</h2>
 
-            <?php if(isset($_SESSION['mensaje'])) { 
-                $clase_alerta = ($_SESSION['tipo_mensaje'] == 'error') ? 'alerta-error' : 'alerta-exito';
+    <?php if(isset($_SESSION['mensaje'])) { 
+        $clase_alerta = ($_SESSION['tipo_mensaje'] == 'error') ? 'alerta-error' : 'alerta-exito';
+    ?>
+        <div class="<?php echo $clase_alerta; ?>">
+            <?php 
+                echo $_SESSION['mensaje']; 
+                // Se eliminan las variables de sesión para que el mensaje no vuelva a aparecer
+                unset($_SESSION['mensaje'], $_SESSION['tipo_mensaje']); 
             ?>
-                <div class="<?php echo $clase_alerta; ?>">
-                    <?php echo $_SESSION['mensaje']; unset($_SESSION['mensaje'], $_SESSION['tipo_mensaje']); ?>
-                </div>
-            <?php } ?>
-
-            <p class="usuario-info-texto">
-                Usuario activo: <span class="nombre-resaltado"><?php echo htmlspecialchars($_SESSION['usuario_logueado']); ?></span>
-            </p>
-
-            <form action="perfil.php" method="POST">
-                
-                <div class="grupo-form">
-                    <label>Nueva Contraseña:</label>
-                    <input type="password" name="nueva_password" class="input-form" required placeholder="Mínimo 6 caracteres sugerido">
-                </div>
-
-                <div class="grupo-form">
-                    <label>Confirmar Contraseña:</label>
-                    <input type="password" name="confirma_password" class="input-form" required placeholder="Repite la contraseña anterior">
-                </div>
-
-                <div class="botones-area">
-                    <button type="submit" class="btn">
-                        Guardar Nueva Clave
-                    </button>
-                    
-                    <a href="index.php" class="btn-gris">
-                        Volver al inicio
-                    </a>
-                </div>
-            </form>
-
         </div>
-    </div>
+    <?php } ?>
+
+    <p class="usuario-info-texto">
+        Usuario activo: <span class="nombre-resaltado"><?php echo htmlspecialchars($_SESSION['usuario_logueado']); ?></span>
+    </p>
+
+    <form action="perfil.php" method="POST">
+        
+        <div class="grupo-form">
+            <label>Nueva Contraseña:</label>
+            <input type="password" name="nueva_password" class="input-form" required placeholder="Mínimo 6 caracteres sugerido">
+        </div>
+
+        <div class="grupo-form">
+            <label>Confirmar Contraseña:</label>
+            <input type="password" name="confirma_password" class="input-form" required placeholder="Repite la contraseña anterior">
+        </div>
+
+        <div class="botones-area">
+            <button type="submit" class="btn">
+                Guardar Nueva Clave
+            </button>
+            
+            <a href="index.php" class="btn-gris">
+                Volver al inicio
+            </a>
+        </div>
+    </form>
+
+</div>
 
     <footer class="footer-intranet">
         <p>&copy; <?php echo date('Y'); ?>AdagioApp: Plataforma de Gestión de Bandas de Música</p>
