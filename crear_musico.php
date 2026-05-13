@@ -34,8 +34,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $telefono = mysqli_real_escape_string($db, $_POST['telefono']);
 
     // 6. OPERACIÓN EN BASE DE DATOS: Preparamos la orden para insertar al nuevo integrante.
-    $sql = "INSERT INTO musicos (nombre, apellidos, instrumento, familia, telefono) 
-            VALUES ('$nombre', '$apellidos', '$instrumento', '$familia', '$telefono')";
+    // CORRECCIÓN: Añadimos fecha_alta con CURDATE() para que MySQL guarde automáticamente
+    // la fecha actual del servidor en el momento en que se registra al músico.
+    $sql = "INSERT INTO musicos (nombre, apellidos, instrumento, familia, telefono, fecha_alta) 
+            VALUES ('$nombre', '$apellidos', '$instrumento', '$familia', '$telefono', CURDATE())";
 
     // 7. EJECUCIÓN: Mandamos la orden a la base de datos y comprobamos si fue exitosa.
     if (mysqli_query($db, $sql)) {

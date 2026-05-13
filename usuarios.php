@@ -118,9 +118,17 @@ $resultado = mysqli_query($db, $sql);
                         </td>
                         <td class="celda-acciones" style="text-align: center;">
                             <?php if ($fila['id_usuario'] != $_SESSION['id_usuario']) { ?>
+
+                                <!-- BOTÓN EDITAR: Lleva a editar_usuario.php con el ID del usuario -->
+                                <a href="editar_usuario.php?id=<?php echo $fila['id_usuario']; ?>" class="btn-icono" title="Editar">
+                                    <svg class="icono-svg" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                                </a>
+
+                                <!-- BOTÓN BORRAR: Ya existía, se mantiene igual -->
                                 <a href="borrar_usuario.php?id=<?php echo $fila['id_usuario']; ?>" class="btn-icono color-burdeos" onclick="return confirm('¿Seguro que deseas eliminar este acceso?');" title="Eliminar">
                                     <svg class="icono-svg" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
                                 </a>
+
                             <?php } else { ?>
                                 <span class="tag-sesion-activa">
                                     <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
@@ -136,7 +144,7 @@ $resultado = mysqli_query($db, $sql);
             </table>
         </div>
 
-         <div class="contenedor-volver">
+        <div class="contenedor-volver">
             <a href="index.php" class="btn-volver">
                 <svg class="icono-svg" style="margin-right:8px;" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                 Volver al inicio

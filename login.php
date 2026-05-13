@@ -65,9 +65,41 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acceso - Banda de Música</title>
     <link rel="stylesheet" href="css/estilos.css?v=<?php echo time(); ?>">
+    <style>
+        /* Contenedor relativo para posicionar el ojo dentro del input */
+        .input-password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .input-password-wrapper .input-form {
+            width: 100%;
+            padding-right: 2.5rem; /* Espacio para que el ojo no tape el texto */
+        }
+        /* Botón del ojo: sin fondo, posicionado a la derecha */
+        .btn-ver-password {
+            position: absolute;
+            right: 0.75rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            color: #888;
+            display: flex;
+            align-items: center;
+        }
+        .btn-ver-password:hover {
+            color: #333;
+        }
+        .btn-ver-password svg {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
 </head>
 
-<body class="body-login"> <div class="login-card">
+<body class="body-login">
+    <div class="login-card">
         <h2 class="texto-elegante titulo-login">Acceso a la plataforma</h2>
 
         <?php if ($error != "") { ?>
@@ -85,7 +117,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             <div class="grupo-form">
                 <label>Contraseña</label>
-                <input type="password" name="password" class="input-form" required placeholder="Tu clave" autocomplete="new-password">
+                <!-- Envolvemos el input en un div relativo para colocar el ojo encima -->
+                <div class="input-password-wrapper">
+                    <input type="password" name="password" id="password-login" class="input-form" required placeholder="Tu clave" autocomplete="new-password">
+                    <!-- Botón ojo: al hacer clic llama a la función togglePassword -->
+                    <button type="button" class="btn-ver-password" onclick="togglePassword('password-login', this)" aria-label="Mostrar u ocultar contraseña">
+                        <!-- Icono ojo abierto (visible por defecto) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
 
             <button type="submit" class="btn btn-acceso">
@@ -100,6 +143,32 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             Área privada exclusiva para los miembros de la banda.
         </p>
     </div>
+
+    <script>
+        // FUNCIÓN TOGGLE: Alterna el input entre tipo "password" (oculto) y "text" (visible).
+        // Recibe el ID del input y el botón que fue pulsado para cambiar el icono.
+        function togglePassword(inputId, boton) {
+            const input = document.getElementById(inputId);
+            const svg = boton.querySelector('svg');
+
+            if (input.type === 'password') {
+                // Mostramos la contraseña y cambiamos el icono a "ojo tachado"
+                input.type = 'text';
+                svg.innerHTML = `
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                    <line x1="1" y1="1" x2="23" y2="23"/>
+                `;
+            } else {
+                // Ocultamos la contraseña y volvemos al icono de "ojo abierto"
+                input.type = 'password';
+                svg.innerHTML = `
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                `;
+            }
+        }
+    </script>
 
 </body>
 </html>

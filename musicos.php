@@ -45,6 +45,49 @@ $query_busqueda = !empty($busqueda) ? "&busqueda=" . urlencode($busqueda) : "";
     <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Plantilla - Banda de Música</title>
     <link rel="stylesheet" href="css/estilos.css?v=<?php echo time(); ?>">
+    <style>
+        /* AJUSTE DE TABLA: Reducimos fuente y padding para que todas las columnas
+           quepan en pantalla sin necesidad de scroll horizontal */
+        .tabla-container table {
+            font-size: 0.82rem;
+            table-layout: fixed;
+            width: 100%;
+        }
+
+        /* Reducimos el espacio interno de cada celda */
+        .tabla-container th,
+        .tabla-container td {
+            padding: 8px 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis; /* Si el texto es muy largo, añade "..." al final */
+        }
+
+        /* Anchos proporcionales para cada columna */
+        .tabla-container th:nth-child(1), /* Nombre */
+        .tabla-container td:nth-child(1) { width: 10%; }
+
+        .tabla-container th:nth-child(2), /* Apellidos */
+        .tabla-container td:nth-child(2) { width: 14%; }
+
+        .tabla-container th:nth-child(3), /* Instrumento */
+        .tabla-container td:nth-child(3) { width: 12%; }
+
+        .tabla-container th:nth-child(4), /* Familia */
+        .tabla-container td:nth-child(4) { width: 11%; }
+
+        .tabla-container th:nth-child(5), /* Teléfono */
+        .tabla-container td:nth-child(5) { width: 10%; }
+
+        .tabla-container th:nth-child(6), /* Email */
+        .tabla-container td:nth-child(6) { width: 20%; }
+
+        .tabla-container th:nth-child(7), /* Fecha de Alta */
+        .tabla-container td:nth-child(7) { width: 11%; }
+
+        .tabla-container th:nth-child(8), /* Gestión */
+        .tabla-container td:nth-child(8) { width: 9%; text-align: center; }
+    </style>
 </head>
 <body>
 
@@ -102,6 +145,7 @@ $query_busqueda = !empty($busqueda) ? "&busqueda=" . urlencode($busqueda) : "";
                         <th><a href="?col=familia&orden=<?php echo ($orden_dir == 'ASC' && $columna_orden == 'familia') ? 'DESC' : 'ASC'; ?><?php echo $query_busqueda; ?>">Familia <?php echo ($columna_orden == 'familia') ? ($orden_dir == 'ASC' ? '▼' : '▲') : ''; ?></a></th>
                         <th>Teléfono</th>
                         <th>Email</th>
+                        <th><a href="?col=fecha_alta&orden=<?php echo ($orden_dir == 'ASC' && $columna_orden == 'fecha_alta') ? 'DESC' : 'ASC'; ?><?php echo $query_busqueda; ?>">Fecha de Alta <?php echo ($columna_orden == 'fecha_alta') ? ($orden_dir == 'ASC' ? '▼' : '▲') : ''; ?></a></th>
                         <?php if ($puede_gestionar) echo "<th>Gestión</th>"; ?>
                     </tr>
                 </thead>
@@ -123,6 +167,13 @@ $query_busqueda = !empty($busqueda) ? "&busqueda=" . urlencode($busqueda) : "";
                                         <span class="texto-informativo-vacio">-</span>
                                     <?php endif; ?>
                                 </td>
+                                <td class="celda-secundaria">
+                                    <?php if (!empty($musico['fecha_alta'])): ?>
+                                        <?php echo date('d/m/Y', strtotime($musico['fecha_alta'])); ?>
+                                    <?php else: ?>
+                                        <span class="texto-informativo-vacio">-</span>
+                                    <?php endif; ?>
+                                </td>
                                 <?php if ($puede_gestionar): ?>
                                     <td class="celda-acciones">
                                         <a href="editar_musico.php?id=<?php echo $musico['id_musico']; ?>" class="btn-icono color-gris-icon" title="Editar">
@@ -137,7 +188,7 @@ $query_busqueda = !empty($busqueda) ? "&busqueda=" . urlencode($busqueda) : "";
                         <?php endwhile; ?>
                     <?php else: ?>
                         <tr>
-                            <td colspan="<?php echo $puede_gestionar ? '7' : '6'; ?>" class="sin-resultados">
+                            <td colspan="<?php echo $puede_gestionar ? '8' : '7'; ?>" class="sin-resultados">
                                 No se han encontrado músicos con ese criterio de búsqueda.
                             </td>
                         </tr>

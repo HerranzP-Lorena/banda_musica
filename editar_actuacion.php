@@ -21,6 +21,9 @@ if ($rol != 'Administrador' && $rol != 'admin' && $rol != 'Directiva') {
     exit();
 }
 
+// Inicializamos el error vacío para que no aparezca nada al cargar la página.
+$error = "";
+
 // 5. CARGA DE DATOS EXISTENTES (MÉTODO GET):
 // Al hacer clic en "Editar" desde la agenda, el ID nos llega por la dirección URL.
 if (isset($_GET['id'])) {
@@ -48,26 +51,35 @@ if (isset($_GET['id'])) {
 }
 
 // 6. PROCESAMIENTO DE LA ACTUALIZACIÓN (MÉTODO POST):
-// Se ejecuta cuando el usuario pulsa el botón "Actualizar Evento".
 if (isset($_POST['actualizar'])) {
 
-    // Recuperamos el ID del campo oculto (input hidden) y lo saneamos.
     $id = (int) $_POST['id_actuacion'];
 
-    // SEGURIDAD TFG: Limpiamos los textos introducidos para evitar Inyecciones SQL.
     $fecha = mysqli_real_escape_string($db, $_POST['fecha']);
     $hora = mysqli_real_escape_string($db, $_POST['hora']);
     $tipo = mysqli_real_escape_string($db, $_POST['tipo']);
     $lugar = mysqli_real_escape_string($db, $_POST['lugar']);
     $descripcion = mysqli_real_escape_string($db, $_POST['descripcion']);
 
-    // Preparamos la sentencia SQL de actualización (UPDATE).
-    $query = "UPDATE actuaciones SET fecha = '$fecha', hora = '$hora', tipo = '$tipo', lugar = '$lugar', descripcion = '$descripcion' WHERE id_actuacion = $id";
+    // Manejo del vídeo
+    if (isset($_POST['video_url'])) {
+        $video_url = mysqli_real_escape_string($db, $_POST['video_url']);
+        $sql_video = ", video_url = '$video_url'";
+    } else {
+        $sql_video = "";
+    }
 
-    // Ejecutamos la orden en la base de datos.
+    $query = "UPDATE actuaciones SET 
+                fecha = '$fecha', 
+                hora = '$hora', 
+                tipo = '$tipo', 
+                lugar = '$lugar', 
+                descripcion = '$descripcion'
+                $sql_video 
+              WHERE id_actuacion = $id";
+
     $resultado = mysqli_query($db, $query);
 
-    // 7. GESTIÓN DE NOTIFICACIONES Y REDIRECCIÓN FINAL:
     if ($resultado) {
         // Si todo salió bien, guardamos un mensaje de éxito y volvemos a la agenda.
         $_SESSION['mensaje'] = "Evento actualizado correctamente. ✅";
@@ -79,6 +91,7 @@ if (isset($_POST['actualizar'])) {
         $error = "Error al actualizar en la base de datos: " . mysqli_error($db);
     }
 }
+
 // --- FIN DEL BLOQUE PHP ---
 ?>
 
@@ -120,7 +133,7 @@ if (isset($_POST['actualizar'])) {
         <div class="formulario-caja">
             <h2 class="texto-elegante titulo-mes-calendario">Modificar Evento</h2>
 
-            <?php if (isset($error)) { ?>
+            <?php if (!empty($error)) { ?>
                 <div class="alerta-error">
                     <?php echo $error; ?>
                 </div>
@@ -160,17 +173,20 @@ if (isset($_POST['actualizar'])) {
                         rows="4"><?php echo htmlspecialchars($descripcion); ?></textarea>
                 </div>
 
-                <div class="grupo-formulario">
-                    <label for="video_url" class="label-elegante">Enlace Multimedia (YouTube/Vimeo):</label>
-                    <input type="url" name="video_url" id="video_url" class="input-form"
-                        value="<?php echo htmlspecialchars($fila['video_url']); ?>"
-                        placeholder="https://www.youtube.com/watch?v=...">
-                    <small class="texto-informativo-vacio">Deja este campo vacío si quieres eliminar el vídeo
-                        actual.</small>
-                </div>
-
-
-
+                <?php
+                // Comparamos la fecha del evento con la de hoy.
+                // Si el evento ya pasó, mostramos el campo para añadir vídeo.
+                if ($fecha <= date('Y-m-d')):
+                ?>
+                    <div class="grupo-formulario">
+                        <label for="video_url" class="label-elegante">Enlace Multimedia (YouTube/Vimeo):</label>
+                        <input type="url" name="video_url" id="video_url" class="input-form"
+                            value="<?php echo htmlspecialchars($fila['video_url']); ?>"
+                            placeholder="https://www.youtube.com/watch?v=...">
+                        <small class="texto-informativo-vacio">Deja este campo vacío si quieres eliminar el vídeo
+                            actual.</small>
+                    </div>
+                <?php endif; ?>
 
                 <div class="botones-area">
                     <button type="submit" name="actualizar" class="btn">
@@ -188,7 +204,7 @@ if (isset($_POST['actualizar'])) {
     </div>
 
     <footer class="footer-intranet">
-        <p>&copy; <?php echo date('Y'); ?>AdagioApp: Plataforma de Gestión de Bandas de Música</p>
+        <p>&copy; <?php echo date('Y'); ?> AdagioApp: Plataforma de Gestión de Bandas de Música</p>
         <p>Proyecto de Fin de Grado desarrollado por <span class="firma-creadora">Lorena Herranz Pascual</span></p>
     </footer>
 

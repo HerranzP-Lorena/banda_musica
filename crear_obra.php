@@ -92,12 +92,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 
                 <div class="grupo-form">
                     <label>Título de la Obra:</label>
-                    <input type="text" name="titulo" class="input-form" required placeholder="Ej: Amparito Roca">
+                    <input type="text" name="titulo" class="input-form" required placeholder="Ej: EL Gato Montés">
                 </div>
 
                 <div class="grupo-form">
                     <label>Compositor:</label>
-                    <input type="text" name="compositor" class="input-form" required placeholder="Ej: Jaime Texidor">
+                    <input type="text" name="compositor" class="input-form" required placeholder="Ej: Manuel Penella Moreno">
                 </div>
 
                 <div class="grupo-form">
