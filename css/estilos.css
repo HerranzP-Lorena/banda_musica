@@ -5,7 +5,7 @@
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box; /* Asegura que el tamaño de los elementos sea predecible al sumar bordes y rellenos */
+    box-sizing: border-box;
 }
 
 body {
@@ -13,13 +13,14 @@ body {
     background-color: #faf9f6;
     color: #333333;
     line-height: 1.6;
-    overflow-x: hidden; /* Evita el desplazamiento horizontal no deseado en la página general */
+    overflow-x: hidden;
 }
 
 a {
     text-decoration: none;
     color: inherit;
-    transition: all 0.3s ease; /* Suaviza los cambios de color o tamaño al pasar el ratón */
+    transition: all 0.3s ease;
+    /* Suaviza los cambios de color o tamaño al pasar el ratón */
 }
 
 h1,
@@ -522,7 +523,7 @@ tr:hover {
     background: white;
     padding: 40px;
     border-radius: 16px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
     border: 1px solid #f4f1ea;
     max-width: 600px;
     margin: 0 auto;
@@ -558,7 +559,7 @@ tr:hover {
 
 /* --- PANTALLA DE ACCESO (LOGIN) --- */
 .body-login {
-    background-color: #f4f1ea; 
+    background-color: #f4f1ea;
     background-image: url('https://images.unsplash.com/photo-1663663582421-36a24cbd720a?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
     background-size: cover;
     background-position: center;
@@ -573,7 +574,10 @@ tr:hover {
 .body-login::before {
     content: "";
     position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     background: rgba(26, 28, 30, 0.6);
     z-index: -1;
 }
@@ -582,7 +586,7 @@ tr:hover {
     background: white;
     padding: 50px 40px;
     border-radius: 16px;
-    box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
     width: 100%;
     max-width: 420px;
     text-align: center;
@@ -671,7 +675,7 @@ tr:hover {
     width: 100%;
 }
 
-.botones-area .btn, 
+.botones-area .btn,
 .botones-area .btn-gris {
     flex: 1;
     font-size: 0.95em;
@@ -686,19 +690,19 @@ tr:hover {
 
 /* --- MEJORAS PARA EL PANEL PRINCIPAL (INDEX) --- */
 .hero-titulo {
-    font-size: 3.5em; 
+    font-size: 3.5em;
     margin-bottom: 10px;
 }
 
 .hero-subtitulo {
-    font-size: 1.15em; 
+    font-size: 1.15em;
     color: #7a7a7a;
 }
 
 .icono-menu {
-    width: 45px; 
-    height: 45px; 
-    fill: white; 
+    width: 45px;
+    height: 45px;
+    fill: white;
     margin-bottom: 15px;
 }
 
@@ -708,21 +712,21 @@ tr:hover {
 
 /* --- MEJORAS PARA LA PANTALLA DE ACCESO (LOGIN) --- */
 .titulo-login {
-    margin-top: 0; 
-    font-size: 2.2em; 
+    margin-top: 0;
+    font-size: 2.2em;
     color: #2c2f33;
     text-align: center;
     margin-bottom: 25px;
 }
 
 .alerta-error-login {
-    background-color: #fee2e2; 
-    color: #991b1b; 
-    padding: 12px; 
-    border-radius: 8px; 
-    margin-bottom: 20px; 
-    font-size: 0.9em; 
-    border: 1px solid rgba(0,0,0,0.05);
+    background-color: #fee2e2;
+    color: #991b1b;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 0.9em;
+    border: 1px solid rgba(0, 0, 0, 0.05);
     text-align: center;
 }
 
@@ -731,36 +735,36 @@ tr:hover {
 }
 
 .btn-acceso {
-    width: 100%; 
-    margin-top: 10px; 
-    display: flex; 
-    justify-content: center; 
-    align-items: center; 
+    width: 100%;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     gap: 8px;
 }
 
 .pie-login {
-    margin-top: 25px; 
-    color: #7a7a7a; 
-    font-size: 0.85em; 
+    margin-top: 25px;
+    color: #7a7a7a;
+    font-size: 0.85em;
     text-align: center;
 }
 
 /* --- MEJORAS PARA LA TABLA DE MÚSICOS --- */
 .texto-instrumento {
-    font-weight: 600; 
+    font-weight: 600;
     color: #c5a059;
 }
 
 .enlace-email {
-    color: #c5a059; 
-    text-decoration: none; 
+    color: #c5a059;
+    text-decoration: none;
     font-weight: 500;
 }
 
 .sin-resultados {
-    text-align: center; 
-    padding: 30px; 
+    text-align: center;
+    padding: 30px;
     color: #7a7a7a;
 }
 
@@ -773,7 +777,7 @@ tr:hover {
     text-align: center;
     font-weight: 600;
     margin-bottom: 25px;
-    border: 1px solid rgba(0,0,0,0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .alerta-error {
@@ -786,21 +790,22 @@ tr:hover {
     margin-bottom: 25px;
     border: 1px solid #fca5a5;
 }
+
 .usuario-info-texto {
-    text-align: center; 
-    color: #5c5c5c; 
-    margin-bottom: 35px; 
+    text-align: center;
+    color: #5c5c5c;
+    margin-bottom: 35px;
     font-size: 1.05em;
 }
 
 .nombre-resaltado {
-    color: #c5a059; 
+    color: #c5a059;
     font-weight: 700;
 }
 
 .separador-perfil {
-    margin-top: 30px; 
-    border-top: 1px solid #f4f1ea; 
+    margin-top: 30px;
+    border-top: 1px solid #f4f1ea;
     padding-top: 20px;
 }
 
@@ -814,10 +819,21 @@ tr:hover {
     display: inline-block;
 }
 
-.pill-admin { background-color: #a94442; }
-.pill-directiva { background-color: #c5a059; }
-.pill-profesor { background-color: #5c5c5c; }
-.pill-musico { background-color: #8c9091; }
+.pill-admin {
+    background-color: #a94442;
+}
+
+.pill-directiva {
+    background-color: #c5a059;
+}
+
+.pill-profesor {
+    background-color: #5c5c5c;
+}
+
+.pill-musico {
+    background-color: #8c9091;
+}
 
 .tag-sesion-activa {
     color: #b08d48;
@@ -840,11 +856,13 @@ tr:hover {
 
 table {
     width: 100%;
-    min-width: 600px; /* Evita que las columnas se aplasten demasiado */
+    min-width: 600px;
+    /* Evita que las columnas se aplasten demasiado */
     border-collapse: collapse;
 }
 
-th, td {
+th,
+td {
     white-space: nowrap;
     padding: 12px 15px;
 }
@@ -852,25 +870,32 @@ th, td {
 /* --- AJUSTE ESPECÍFICO PARA EL CALENDARIO EN MÓVIL --- */
 @media (max-width: 600px) {
     .calendario-wrapper {
-        overflow-x: auto;         /* Permite el deslizamiento horizontal si no cabe */
-        padding: 15px;            /* Reduce un poco el espacio interno para ganar aire */
+        overflow-x: auto;
+        /* Permite el deslizamiento horizontal si no cabe */
+        padding: 15px;
+        /* Reduce un poco el espacio interno para ganar aire */
         -webkit-overflow-scrolling: touch;
     }
 
     .calendario-grid {
-        min-width: 650px;         /* Obligamos al calendario a mantener un ancho mínimo legible */
-        gap: 5px;                 /* Estrechamos un poco los huecos entre días */
+        min-width: 650px;
+        /* Obligamos al calendario a mantener un ancho mínimo legible */
+        gap: 5px;
+        /* Estrechamos un poco los huecos entre días */
     }
 
     .dia-numero {
-        min-height: 70px;         /* Reducimos un poco la altura para que no sea eterno el scroll vertical */
+        min-height: 70px;
+        /* Reducimos un poco la altura para que no sea eterno el scroll vertical */
         padding: 5px;
     }
 
     .texto-evento-calendario {
-        font-size: 0.6em;         /* Ajustamos el tamaño de la letra del evento */
+        font-size: 0.6em;
+        /* Ajustamos el tamaño de la letra del evento */
     }
 }
+
 /* --- CABECERA RESPONSIVA --- */
 /* Ajustes para que el menú superior se organice en columna cuando no hay espacio lateral */
 .portada-header {
@@ -899,8 +924,12 @@ th, td {
         border-top: 1px solid #eee;
         padding-top: 15px;
     }
-    
+
     .separador-nav {
         display: none;
     }
+
 }
+
+
+  
