@@ -11,18 +11,17 @@ session_start();
 // 2. CREDENCIALES DE CONEXIÓN A LA BASE DE DATOS
 // ====================================================================
 // Parámetros de acceso al servidor local (XAMPP/MAMP/WAMP)
-$servidor = "localhost";
-$usuario  = "root";
-$password = "";
-$database = "banda_musica";
+$servidor = getenv('DB_HOST');
+$usuario  = getenv('DB_USER');
+$password = getenv('DB_PASS');
+$database = getenv('DB_NAME');
 
 // ====================================================================
 // 3. ESTABLECIMIENTO DE LA CONEXIÓN
 // ====================================================================
 // Usamos la librería mysqli (MySQL Improved) para abrir la pasarela con la base de datos.
 // El orden estricto de los parámetros es: servidor, usuario, contraseña, nombre_bd.
-$db = mysqli_connect($servidor, $usuario, $password, $database);
-
+$db = mysqli_connect($servidor, $usuario, $password, $database, (int)getenv('DB_PORT'));
 // ====================================================================
 // 4. VERIFICACIÓN Y MANEJO DE ERRORES (SEGURIDAD)
 // ====================================================================
