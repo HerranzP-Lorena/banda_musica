@@ -94,7 +94,7 @@ $resultado = mysqli_query($db, $sql);
                 <thead>
                     <tr>
                         <th><a href="usuarios.php?orden=nombre_usuario&dir=<?php echo $nueva_dir; ?>&q=<?php echo $busqueda; ?>">Nombre de Usuario <?php if($orden=='nombre_usuario') echo ($direccion=='ASC')?'▼':'▲'; ?></a></th>
-                        <th><a href="usuarios.php?orden=rol&dir=<?php echo $nueva_dir; ?>&q=<?php echo $busqueda; ?>">Rango / Rol <?php if($orden=='rol') echo ($direccion=='ASC')?'▼':'▲'; ?></a></th>
+                        <th><a href="usuarios.php?orden=rol&dir=<?php echo $nueva_dir; ?>&q=<?php echo $busqueda; ?>">Rol <?php if($orden=='rol') echo ($direccion=='ASC')?'▼':'▲'; ?></a></th>
                         <th style="text-align: center;">Gestión</th>
                     </tr>
                 </thead>
@@ -124,7 +124,7 @@ $resultado = mysqli_query($db, $sql);
                                     <svg class="icono-svg" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
                                 </a>
 
-                                <!-- BOTÓN BORRAR: Ya existía, se mantiene igual -->
+                                <!-- BOTÓN BORRAR -->
                                 <a href="borrar_usuario.php?id=<?php echo $fila['id_usuario']; ?>" class="btn-icono color-burdeos" onclick="return confirm('¿Seguro que deseas eliminar este acceso?');" title="Eliminar">
                                     <svg class="icono-svg" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
                                 </a>

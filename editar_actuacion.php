@@ -19,26 +19,26 @@ if ($rol != 'Administrador' && $rol != 'admin' && $rol != 'Directiva') {
     exit();
 }
 
-// 5. CARGA DE DATOS EXISTENTES (MÉTODO GET):
-if (isset($_GET['id'])) {
-    $id = (int) $_GET['id'];
-    $query = "SELECT * FROM actuaciones WHERE id_actuacion = $id";
-    $result = mysqli_query($db, $query);
+// 5. CARGA DE DATOS EXISTENTES (SIEMPRE, tanto GET como POST):
+$id = isset($_GET['id']) ? (int)$_GET['id'] : (int)$_POST['id_actuacion'];
 
-    if (mysqli_num_rows($result) == 1) {
-        $fila = mysqli_fetch_assoc($result);
-        $fecha = $fila['fecha'];
-        $hora = $fila['hora'];
-        $tipo = $fila['tipo'];
-        $lugar = $fila['lugar'];
-        $descripcion = $fila['descripcion'];
-    } else {
-        header("Location: actuaciones.php");
-        exit();
-    }
+$query = "SELECT * FROM actuaciones WHERE id_actuacion = $id";
+$result = mysqli_query($db, $query);
+
+if (mysqli_num_rows($result) == 1) {
+    $fila        = mysqli_fetch_assoc($result);
+    $fecha       = $fila['fecha'];
+    $hora        = $fila['hora'];
+    $tipo        = $fila['tipo'];
+    $lugar       = $fila['lugar'];
+    $descripcion = $fila['descripcion'];
+    $video_url   = $fila['video_url'];
+} else {
+    header("Location: actuaciones.php");
+    exit();
 }
 
-// PUNTO CLAVE: Determinamos si el evento es pasado o futuro comparando con hoy.
+// PUNTO CLAVE: Determinamos si el evento es pasado o futuro.
 $es_pasado = ($fecha < date('Y-m-d'));
 
 // 6. PROCESAMIENTO DE LA ACTUALIZACIÓN (MÉTODO POST):
@@ -52,28 +52,21 @@ if (isset($_POST['actualizar'])) {
         // EVENTO PASADO: Solo actualizamos el enlace multimedia.
         $video_url = mysqli_real_escape_string($db, $_POST['video_url']);
         $query = "UPDATE actuaciones SET video_url = '$video_url' WHERE id_actuacion = $id";
+
     } else {
-        // EVENTO FUTURO: Actualizamos todos los campos.
-        $fecha = mysqli_real_escape_string($db, $_POST['fecha']);
-        $hora = mysqli_real_escape_string($db, $_POST['hora']);
-        $tipo = mysqli_real_escape_string($db, $_POST['tipo']);
-        $lugar = mysqli_real_escape_string($db, $_POST['lugar']);
+        // EVENTO FUTURO: Actualizamos todos los campos excepto el vídeo.
+        $fecha       = mysqli_real_escape_string($db, $_POST['fecha']);
+        $hora        = mysqli_real_escape_string($db, $_POST['hora']);
+        $tipo        = mysqli_real_escape_string($db, $_POST['tipo']);
+        $lugar       = mysqli_real_escape_string($db, $_POST['lugar']);
         $descripcion = mysqli_real_escape_string($db, $_POST['descripcion']);
 
-        if (isset($_POST['video_url'])) {
-            $video_url = mysqli_real_escape_string($db, $_POST['video_url']);
-            $sql_video = ", video_url = '$video_url'";
-        } else {
-            $sql_video = "";
-        }
-
         $query = "UPDATE actuaciones SET 
-                    fecha = '$fecha', 
-                    hora = '$hora', 
-                    tipo = '$tipo', 
-                    lugar = '$lugar', 
-                    descripcion = '$descripcion'
-                    $sql_video 
+                    fecha        = '$fecha', 
+                    hora         = '$hora', 
+                    tipo         = '$tipo', 
+                    lugar        = '$lugar', 
+                    descripcion  = '$descripcion'
                   WHERE id_actuacion = $id";
     }
 
@@ -105,6 +98,7 @@ if (isset($_POST['actualizar'])) {
             color: #9ca3af;
             cursor: not-allowed;
             border: 1px solid #e5e7eb;
+            pointer-events: none;
         }
 
         /* Aviso informativo para eventos históricos */
@@ -121,7 +115,6 @@ if (isset($_POST['actualizar'])) {
             gap: 8px;
         }
 
-        /* CORRECCIÓN DEL SCROLL: El formulario no debe tener altura fija */
         .formulario-caja {
             overflow: visible;
             height: auto;
@@ -218,14 +211,16 @@ if (isset($_POST['actualizar'])) {
                         <?php echo $es_pasado ? 'readonly' : ''; ?>><?php echo htmlspecialchars($descripcion); ?></textarea>
                 </div>
 
-                <!-- El enlace multimedia siempre es editable -->
-                <div class="grupo-form">
-                    <label>Enlace Multimedia (YouTube/Vimeo):</label>
-                    <input type="url" name="video_url" id="video_url" class="input-form"
-                        value="<?php echo htmlspecialchars($fila['video_url']); ?>"
-                        placeholder="https://www.youtube.com/watch?v=...">
-                    <small class="texto-informativo-vacio">Deja este campo vacío si quieres eliminar el vídeo actual.</small>
-                </div>
+                <?php if ($es_pasado) { ?>
+                    <!-- Enlace multimedia SOLO para eventos pasados (Archivo Histórico) -->
+                    <div class="grupo-form">
+                        <label>Enlace Multimedia (YouTube/Vimeo):</label>
+                        <input type="url" name="video_url" class="input-form"
+                            value="<?php echo htmlspecialchars($video_url); ?>"
+                            placeholder="https://www.youtube.com/watch?v=...">
+                        <small class="texto-informativo-vacio">Deja este campo vacío si quieres eliminar el vídeo actual.</small>
+                    </div>
+                <?php } ?>
 
                 <div class="botones-area">
                     <button type="submit" name="actualizar" class="btn">
